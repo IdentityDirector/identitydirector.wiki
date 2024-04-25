@@ -1,6 +1,7 @@
 * [Home](https://github.com/manuelkirsch/identitydirector/wiki)
 * [Download Latest Release](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/Enmz8JHW-VlNmeMvu3N4uNQB5CrAP6IkVpx9BUqMTduheg?e=ncOati)
-* [Installation and Deployment](https://github.com/manuelkirsch/identitydirector/wiki/Installation)
+* [Installation and Deployment](https://github.com/manuelkirsch/identitydirector/wiki/Installation-and-Deployment)
+* [Installation](https://github.com/manuelkirsch/identitydirector/wiki/Installation)
 * [Update](https://github.com/manuelkirsch/identitydirector/wiki/Update)
 * [Changelog](https://github.com/manuelkirsch/identitydirector/wiki/Changelog)
 * [User Interface Configuration](https://github.com/manuelkirsch/identitydirector/wiki/UI-Configuration-Object)
