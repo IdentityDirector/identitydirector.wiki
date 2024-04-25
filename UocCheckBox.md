@@ -19,7 +19,7 @@ Screenshots with true, false and null value.
 
 ![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/343862fd-1b6a-4c2a-a61b-1030b95b3901)
 ![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/af7bf4cf-e556-4f54-ad15-67a2d97d9c10)
-![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/2d5d49be-f951-48f2-bf34-00c16e836b38)
+![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/2946b908-e9f6-4b65-8749-dc8b926edc6b)
 
 
 ### Standard Checkbox with required value and default value
