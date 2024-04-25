@@ -20,8 +20,14 @@ Wrap|This is an optional, Boolean-type property. By setting the value of this pr
 ## Sample Section
 
 ### Standard Textbox
+utilizes DisplayName, Description and Access Rights from MIM Service.
 ```
-code
+<my:Control my:Name="LastName" my:TypeName="UocTextBox" my:Caption="{Binding Source=schema, Path=LastName.DisplayName}" my:Description="{Binding Source=schema, Path=LastName.Description}" my:RightsLevel="{Binding Source=rights, Path=LastName}">
+	<my:Properties>
+		<my:Property my:Name="Source" my:Value="{Binding Source=object, Path=LastName}" />
+		<my:Property my:Name="Target" my:Value="{Binding Source=object, Path=LastName}" />
+	</my:Properties>
+</my:Control>
 ```
 
 ### Standard Textbox Read Only
