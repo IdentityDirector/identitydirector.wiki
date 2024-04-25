@@ -1,4 +1,4 @@
-# DisplayName/Description Localization
+## DisplayName / Description Localization
 
 ```
 <my:Grouping my:Name="Languages" my:Caption="%SYMBOL_LanguagesTabCaption_END%">
@@ -24,7 +24,7 @@
 </my:Grouping>
 ```
 
-# StringResources Localization
+## StringResources Localization
 
 ```
 <my:Grouping my:Name="Languages" my:Caption="%SYMBOL_LanguagesTabCaption_END%">
