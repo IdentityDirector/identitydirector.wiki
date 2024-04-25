@@ -55,6 +55,7 @@ Control|Description|
 [UocCheckBox]: https://github.com/manuelkirsch/identitydirector/wiki/UocCheckBox
 [UocColorPicker]: https://github.com/manuelkirsch/identitydirector/wiki/UocColorPicker
 [UocCommonMultiValueControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocCommonMultiValueControl
+[UocConnectedSystemScopeControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocConnectedSystemScopeControl
 [UocData]: https://github.com/manuelkirsch/identitydirector/wiki/UocData
 [UocDateTimeControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocDateTimeControl
 [UocDropDownList]: https://github.com/manuelkirsch/identitydirector/wiki/UocDropDownList
