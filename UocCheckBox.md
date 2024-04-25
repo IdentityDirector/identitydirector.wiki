@@ -1,4 +1,4 @@
-
+This is a simple check-box control. We recommend that the user binds this control with Boolean-type data.
 ## Properties
 - Default Properties
 - Checked (Checkbox specific, when specified it's replacing the standard Source and Target properties, acting as both)
