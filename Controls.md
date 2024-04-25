@@ -53,7 +53,7 @@ Control|Description|
 [Request Summary][UocRequestSummary]||                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
 [Simple Radio Button][UocSimpleRadioButton]||      
 [Slider][UocSlider]||      
-[Sync Rule Parameter Control][UocSyncRuleParameterControl]||      
+[Sync Rule Parameter Control][UocSyncRuleParameterControl]|This control is used for MIM 2016 Synchronization Engine synchronization rule configuration.|      
 [Textbox][UocTextBox]|This is a simple text box that supports string-type input.|      
 [Summary][UocSummary]||      
 
