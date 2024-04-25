@@ -8,5 +8,6 @@
 * [View Types](https://github.com/manuelkirsch/identitydirector/wiki/View-Types)
 * [Search](https://github.com/manuelkirsch/identitydirector/wiki/Search)
 * [Dialog Configuration](https://github.com/manuelkirsch/identitydirector/wiki/Dialog-Configuration-Language)
+* [Controls](https://github.com/manuelkirsch/identitydirector/wiki/Controls)
 * [Workflows](https://github.com/manuelkirsch/identitydirector/wiki/Search)
 * [Advanced Configurations](https://github.com/manuelkirsch/identitydirector/wiki/Advanced-Configurations)
