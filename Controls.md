@@ -1,7 +1,7 @@
-Controls### Text Functions
+### Controls
 
 
-Function|Description|
+Control|Description|
 --------|-----------|
 [Concatenate][ConcatenateFunction]|Concatenates two or more strings.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
 [CR][CRFunction]|Generates a Carriage Return.|
