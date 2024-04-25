@@ -29,4 +29,4 @@ With Uniqueness Check
 
 
 First control is configured as stated above, second one is read only.
-![](img-11-50df20e8467240ecaad2177208be3cd3.png)
+![img-11-50df20e8467240ecaad2177208be3cd3](https://github.com/manuelkirsch/identitydirector/assets/14841731/1703ef55-2fbc-496f-b710-9b0801080a09)
