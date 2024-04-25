@@ -54,7 +54,7 @@ Control|Description|
 [Simple Radio Button][UocSimpleRadioButton]||      
 [Slider][UocSlider]||      
 [Sync Rule Parameter Control][UocSyncRuleParameterControl]||      
-[Textbox][UocTextBox]||      
+[Textbox][UocTextBox]|This is a simple text box that supports string-type input.|      
 [Summary][UocSummary]||      
 
 [UocActionBar]: https://github.com/manuelkirsch/identitydirector/wiki/UocActionBar
