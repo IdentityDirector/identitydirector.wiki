@@ -1,6 +1,6 @@
 Can be used in all expressions, properties, etc.
 
-| Name<br /> |  |
+| Name<br /> | Variable |
 | --- | --- |
 | Object ID from current user | %LoginID% |
 | Domain from current user | %LoginDomain% |
