@@ -16,5 +16,5 @@
 * [User Interface Configuration](https://github.com/manuelkirsch/identitydirector/wiki/UI-Configuration-Object)
 	* [View Types](https://github.com/manuelkirsch/identitydirector/wiki/View-Types)
 	* [Search](https://github.com/manuelkirsch/identitydirector/wiki/Search)
-	* [Workflows](https://github.com/manuelkirsch/identitydirector/wiki/Search)
+	* [Workflows](https://github.com/manuelkirsch/identitydirector/wiki/Workflows)
 	* [Advanced Configurations](https://github.com/manuelkirsch/identitydirector/wiki/Advanced-Configurations)
