@@ -1,9 +1,3 @@
-# Installation
-## Documentation
-
-This is a step by step installation guide
-
-
 ## Supported Platforms
 
 -   Windows Server 2012
@@ -11,21 +5,20 @@ This is a step by step installation guide
 -   Windows Server 2016
 -   Windows Server 2019
 -   Windows Server 2022
--   SQL Server (As supported by MIM Service) [https://docs.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms](https://docs.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms "https://docs.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms")
--   Microsoft Identity Manager (MIM 2016 SP1 or higher)
--   Microsoft Identity Manager (MIM 2016 SP2 or higher as of 2020.14.0)
+-   SQL Server (As supported by MIM Service) [https://docs.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms](https://docs.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms)
+-   Microsoft Identity Manager (MIM 2016 SP2 or higher)
 -   IIS 6.5
 -   IIS 8.5
 -   IIS 10 or higher
 
 ## Supported Browsers
 
-As of 2022.41.0 Identity Director no longer supports IE9, IE10, IE11 and IE Mobile.
+As of version 2022.41.0 Identity Director no longer supports IE9, IE10, IE11 and IE Mobile.
 
 ## Prerequisites
 
 -   .NET 3.5 (needed for MIM Service)
--   SQL Client Connectivity Tools
+-   SQL Native Client (needed for MIM Service)
 -   IIS 10
     -   Application Development (All without CGI)
         -   .NET 3.5
@@ -34,12 +27,13 @@ As of 2022.41.0 Identity Director no longer supports IE9, IE10, IE11 and IE Mobi
     -   Security -> Windows Authentication
 -   IIS <=8.5 (Additional Settings)
     -   Add MIME Type .woff2 font/woff2
--   MIM Service  (MIM 2016 or higher) (Installed with MIM Admin Service Account)
--   Identity Director Service Account
+-   MIM Service  (MIM 2016 SP2 or higher) (Installed with MIM Admin Service Account)
+-   Identity Director Service Account Configuration (needed for Kerberos authentication)
     -   SPN: SETSPN –S HTTP/_ServernameOrDNS_  _Domain_\_AccountNameIdentityDirectorServiceAccount_
     -   SPN: SETSPN –S FIMService/_ServernameOrDNS_  _Domain_\_AccountNameMIMServiceAccount_
     -   Delegation: Identity Director Service Account -> MIM Service Account
     -   Delegation: MIM Service Account -> MIM Service Account
+
 ## Step 1 (IIS Setup)
 
 1.  Create App Pool
@@ -66,7 +60,7 @@ As of 2022.41.0 Identity Director no longer supports IE9, IE10, IE11 and IE Mobi
 
 ## Step 2 (Identity Director Website)
 
-Latest Install Package can be found in Files -> Installation -> Identity Director Website.
+Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/EtfNnJCLmdtAjR2xIIElGoEBejNKxoFg-iTeF7M1DUJSZw?e=z6Ujrb).
 
 1.  Unzip latest install package
 2.  **Create a backup of the FIMService database**
@@ -76,7 +70,7 @@ Latest Install Package can be found in Files -> Installation -> Identity Directo
 
 **Repeat this Step for all Service Servers and Instances.**
 
-Latest Install Package can be found in Files -> Installation -> Identity Director Workflows.
+Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/EnaMxRaCX4hLlBp1Pjqi8-4BCU84jZm37ZgpSjtV8R6rrg?e=efRyVX).
 
 1.  Unzip latest install package
 2.  Open a new Powershell session
@@ -110,7 +104,7 @@ Open Identity Director in the browser with the MIM Admin service account.
 
 ## Step 5 (Identity Director Redirect)
 
-Latest Install Package can be found in Files -> Installation -> Identity Director Redirect.
+Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/EsCnhwLfN3JAot-sAgQFVM8Blh4-r_xeuTH9fFirC640WA?e=HRYHI5).
 
 The Identity Director portal is only available via https. To redirect users to the https site a seperate redirect site is necessary. Create a new IIS website named 'Redirect' and use the automatically created Application pool. Use 'C:\inetpub\Redirect' as physical path.
 
