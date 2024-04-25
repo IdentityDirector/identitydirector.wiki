@@ -6,6 +6,7 @@
 	* [Update](https://github.com/manuelkirsch/identitydirector/wiki/Update)
 	* [Changelog](https://github.com/manuelkirsch/identitydirector/wiki/Changelog)
 * [Dialog Configuration](https://github.com/manuelkirsch/identitydirector/wiki/Dialog-Configuration-Language)
+	* [Expressions](https://github.com/manuelkirsch/identitydirector/wiki/Expressions)
 	* [Controls](https://github.com/manuelkirsch/identitydirector/wiki/Controls)
 * [User Interface Configuration](https://github.com/manuelkirsch/identitydirector/wiki/UI-Configuration-Object)
 	* [View Types](https://github.com/manuelkirsch/identitydirector/wiki/View-Types)
