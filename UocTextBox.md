@@ -29,29 +29,69 @@ utilizes DisplayName, Description and Access Rights from MIM Service.
 	</my:Properties>
 </my:Control>
 ```
+![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/21c3aba3-9b08-40f1-879d-091267f36102)
 
 ### Standard Textbox Read Only
 ```
-code
+<my:Control my:Name="LastName" my:TypeName="UocTextBox" my:Caption="{Binding Source=schema, Path=LastName.DisplayName}" my:Description="{Binding Source=schema, Path=LastName.Description}" my:RightsLevel="{Binding Source=rights, Path=LastName}">
+	<my:Properties>
+		<my:Property my:Name="ReadOnly" my:Value="true" />
+		<my:Property my:Name="Source" my:Value="{Binding Source=object, Path=LastName}" />
+		<my:Property my:Name="Target" my:Value="{Binding Source=object, Path=LastName}" />
+	</my:Properties>
+</my:Control>
 ```
+![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/58dd85f6-912a-4f9e-94ae-75e9d6d7871a)
 
 ### Standard Textbox With Required Value With Uniqueness Check
 ```
-code
+<my:Control my:Name="LastName" my:TypeName="UocTextBox" my:Caption="{Binding Source=schema, Path=LastName.DisplayName}" my:Description="{Binding Source=schema, Path=LastName.Description}" my:RightsLevel="{Binding Source=rights, Path=LastName}">
+	<my:Properties>
+		<my:Property my:Name="Required" my:Value="true" />
+		<my:Property my:Name="UniquenessValidationXPath" my:Value="/Person[LastName='%VALUE%']" />
+		<my:Property my:Name="UniquenessErrorMessage" my:Value="There is already a person with this lastname, only one person is allowed." />
+		<my:Property my:Name="Source" my:Value="{Binding Source=object, Path=LastName}" />
+		<my:Property my:Name="Target" my:Value="{Binding Source=object, Path=LastName}" />
+	</my:Properties>
+</my:Control>
 ```
+![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/3e51dd50-5b14-425d-8f72-f2e996904678)
 
 ### Standard Textbox With Regular Expression Check
 ```
-code
+<my:Control my:Name="LastName" my:TypeName="UocTextBox" my:Caption="{Binding Source=schema, Path=LastName.DisplayName}" my:Description="{Binding Source=schema, Path=LastName.Description}" my:RightsLevel="{Binding Source=rights, Path=LastName}">
+	<my:Properties>
+		<my:Property my:Name="RegularExpression" my:Value="^[a-z0-9]$" />
+		<my:Property my:Name="RegularExpressionErrorMessage" my:Value="Only lower case letters and numbers from 0-9 are allowed." />
+		<my:Property my:Name="Source" my:Value="{Binding Source=object, Path=LastName}" />
+		<my:Property my:Name="Target" my:Value="{Binding Source=object, Path=LastName}" />
+	</my:Properties>
+</my:Control>
 ```
+![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/db7403d3-1e95-4e12-9ddc-3360427fd4db)
 
 ### Standard Textbox With MaxLength
 ```
-code
+<my:Control my:Name="LastName" my:TypeName="UocTextBox" my:Caption="{Binding Source=schema, Path=LastName.DisplayName}" my:Description="{Binding Source=schema, Path=LastName.Description}" my:RightsLevel="{Binding Source=rights, Path=LastName}">
+	<my:Properties>
+		<my:Property my:Name="MaxLength" my:Value="20" />
+		<my:Property my:Name="Source" my:Value="{Binding Source=object, Path=LastName}" />
+		<my:Property my:Name="Target" my:Value="{Binding Source=object, Path=LastName}" />
+	</my:Properties>
+</my:Control>
 ```
+![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/47bf4bda-fbde-4107-ada1-591613eaba8a)
+![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/d30d1a53-172f-4c69-a584-5285cdc2c8aa)
 
 ### Textarea with 3 rows
 
 ```
-code
+<my:Control my:Name="LastName" my:TypeName="UocTextBox" my:Caption="{Binding Source=schema, Path=LastName.DisplayName}" my:Description="{Binding Source=schema, Path=LastName.Description}" my:RightsLevel="{Binding Source=rights, Path=LastName}">
+	<my:Properties>
+		<my:Property my:Name="Rows" my:Value="3" />
+		<my:Property my:Name="Source" my:Value="{Binding Source=object, Path=LastName}" />
+		<my:Property my:Name="Target" my:Value="{Binding Source=object, Path=LastName}" />
+	</my:Properties>
+</my:Control>
 ```
+![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/5acbcdf2-03b8-49c4-b090-6f320e61a8d3)
