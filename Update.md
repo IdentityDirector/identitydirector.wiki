@@ -9,7 +9,7 @@ This is a step by step update guide.
 Only necessary if the version number of Identity Director Workflows is higher than the version number displayed at the bottom of Identity Director.
 
 Repeat this Step for all Service Servers and Instances.
-Latest Install Package can be found in Files -> Installation.
+Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/Enmz8JHW-VlNmeMvu3N4uNQB5CrAP6IkVpx9BUqMTduheg?e=5XfMJU).
 
 1. Unzip latest install package
 1. Go To 'Identity Director Workflows'
@@ -22,7 +22,7 @@ Latest Install Package can be found in Files -> Installation.
 
 ### Step 2 (Copy Identity Director Files)
 
-Latest Install Package can be found in Files -> Installation.
+Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/Enmz8JHW-VlNmeMvu3N4uNQB5CrAP6IkVpx9BUqMTduheg?e=5XfMJU).
 
 1. Unzip latest install package
 1. Create a backup of the FIMService database
