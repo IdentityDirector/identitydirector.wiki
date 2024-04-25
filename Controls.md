@@ -1,10 +1,16 @@
 ### Default Attributes
-- my:ExpandArea
-- my:Visible
-- my:Caption
-- my:Description
-- my:Name
-- my:RightsLevel
+Attribute|Description|Type|
+--------|-----------|-----------|
+my:ExpandArea|If true, the complete width of the dialog will be used for the control. The caption gets removed.|optional - default:false|
+my:Visible|If false the control will not be displayed. Can be used to display controls depending on other values, often used with expressions.|optional - default:true|
+my:Caption|This is the caption which will be displayed on the left side of the control.|optional but recommended|
+my:Description|This is the description which will be displayed when you hover over the caption.|optional|
+my:Name|This attribute is not used by Identity Director.|optional|
+my:RightsLevel|This attribute is used to link the access rights of the MIM Service, if not used the system will expect full control.|optional but recommended - default:full control|
+
+#### Examples
+![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/ecfcd38c-955a-47b9-a41b-fa881c52995b)
+
 
 ### Default Properties
 - ReadOnly (If true, the control is not editable)
