@@ -17,6 +17,8 @@ Then files up to 2 GB are possible
             </webHttpBinding>
         </bindings>
 ```
+### Binary Attributes
+If you specify FileName:YOURNAME in the UsageKeyword Attribute of a Binary Binding or Attribute then the Binary File will be downloadable in Summaries and Approvals.
 
 ### Big Filter Requests
 
