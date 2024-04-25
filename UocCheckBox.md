@@ -1,8 +1,9 @@
-__Properties__
+## Properties
 
 - Checked (Checkbox specific, when specified it's replacing standard Source and Target properties)
 - Text (Optional text attribute, text is shown on the right of the check box)
-__Sample Section__
+
+## Sample Section
 ```
 <my:Control my:Name="MailEnabled" my:TypeName="UocCheckBox" my:Caption="{​​​Binding Source=schema, Path=MailEnabled.DisplayName}​​​" my:Description="{​​​Binding Source=schema, Path=MailEnabled.Description}​​​" my:RightsLevel="{​​​Binding Source=rights, Path=MailEnabled}​​​">
     <my:Properties>
