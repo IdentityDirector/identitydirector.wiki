@@ -13,11 +13,13 @@ my:RightsLevel|This attribute is used to link the access rights of the MIM Servi
 
 
 ### Default Properties
-- ReadOnly (If true, the control is not editable)
-- Required (If true, the value of this control must not be null)
-- Source (Binding to an attribute where the value for the control is read)
-- Target (Binding to an attribute where the value of the control is stored)
-- DefaultValue (If the source value of the control is null, this default value is used)
+Property|Description|
+--------|-----------|
+ReadOnly|If true, the control is not editable|
+Required|If true, the value of this control must not be null|
+Source|Binding to an attribute where the value for the control is read|
+Target|Binding to an attribute where the value of the control is stored|
+DefaultValue|If the source value of the control is null, this default value is used|
 
 ### All Controls
 Control|Description|
