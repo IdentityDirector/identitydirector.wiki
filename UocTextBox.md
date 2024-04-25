@@ -18,24 +18,34 @@ Name|Description|
 Columns|This is an optional, integer-type property. This property defines the width of the text box in character units. The default value is 20 characters.|
 Wrap|This is an optional, Boolean-type property. By setting the value of this property to true, the user enables the Word Wrap feature in the text box. The default value of this property is set to true.|
 ## Sample Section
-```
-Default
-<my:Control my:Name="DisplayName" my:TypeName="UocTextBox" my:Caption="{​​​​​​​Binding Source=schema, Path=DisplayName.DisplayName}​​​​​​​" my:Description="{​​​​​​​​​​​​​​​​​​​​​​​​​​​​Binding Source=schema, Path=DisplayName.Description}​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​" my:RightsLevel="{​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​Binding Source=rights, Path=DisplayName}​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​">
-    <my:Properties>
-        <my:Property my:Name="Text" my:Value="{​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​Binding Source=object, Path=DisplayName}​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​"/>
-    </my:Properties>
-</my:Control>
 
-With Uniqueness Check
-<my:Control my:Name="DisplayName" my:TypeName="UocTextBox" my:Caption="{​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​Binding Source=schema, Path=DisplayName.DisplayName}​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​" my:Description="{​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​Binding Source=schema, Path=DisplayName.Description}​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​" my:RightsLevel="{​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​Binding Source=rights, Path=DisplayName}​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​">
-    <my:Properties>
-        <my:Property my:Name="UniquenessValidationXPath" my:Value="/Person[UniqueAddresses='%VALUE%']"/>
-        <my:Property my:Name="UniquenessErrorMessage" my:Value="%SYMBOL_UPNUniquenessErrorMessage_END%"/>
-        <my:Property my:Name="Text" my:Value="{​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​Binding Source=object, Path=DisplayName}​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​"/>
-    </my:Properties>
-</my:Control>
+### Standard Textbox
+```
+code
 ```
 
+### Standard Textbox Read Only
+```
+code
+```
 
-First control is configured as stated above, second one is read only.
-![img-11-50df20e8467240ecaad2177208be3cd3](https://github.com/manuelkirsch/identitydirector/assets/14841731/1703ef55-2fbc-496f-b710-9b0801080a09)
+### Standard Textbox With Required Value With Uniqueness Check
+```
+code
+```
+
+### Standard Textbox With Regular Expression Check
+```
+code
+```
+
+### Standard Textbox With MaxLength
+```
+code
+```
+
+### Textarea with 3 rows
+
+```
+code
+```
