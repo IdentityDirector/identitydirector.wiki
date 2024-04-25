@@ -1,23 +1,29 @@
-This control consists of an optional__Browse__dialog and an intelligent resolve box. The__Resolve__box consists of an text box to enter the identity, all identities found will then appear in an dropdown area, and a__Browse__button to prompt a pop-up__Browse__dialog. The__Browse__window makes it possible for the user to select identities through a list-view control. The selected identity from the__Browse__window is reflected in the__Resolve__box.
+This control is used to find and select other objects in the system and save them as references.
 
-__Properties__
+It consists of an optional **Browse** dialog and an intelligent resolve box. The **Resolve** box consists of an text box to enter the object name, all objects found will then appear in an dropdown area, and a **Browse** button to prompt a pop-up Browsedialog. The Browse window makes it possible for the user to select objects through a list-view control. The selected identity from the Browse window is reflected in the Resolve box.
 
-- Value
-- UsageKeywords
-- Filter
-- ResultObjectType
-- Mode(Required when using Multivalue attributes)
-- AttributesToSearch
-- ColumnsToDisplay
-- Rows
-- MainSearchScreenText
-- AllowedSelection
-- AllowedSelectionErrorMessage
-- ShowButton
-- AutocompleteFilter
-- ListViewAddTitle
-- PreviewObjectCount
-__Sample Section Single Value__
+## Properties
+- Default Properties
+
+Name|Description|
+----|-----------|
+Value||
+UsageKeywords||
+Filter||
+ResultObjectType||
+Mode|Required when using Multivalue attributes|
+AttributesToSearch||
+ColumnsToDisplay||
+Rows||
+MainSearchScreenText||
+AllowedSelection||
+AllowedSelectionErrorMessage||
+ShowButton||
+AutocompleteFilter||
+ListViewAddTitle||
+PreviewObjectCount||
+
+## Sample Section Single Value
 
 ```
 <my:Control my:Name="SingleSelectionIdentityPicker" my:TypeName="UocIdentityPicker" my:Caption="A Single Selection Identity Picker" my:Description="The user is allowed to select only one entry here." my:RightsLevel="{​Binding Source=rights, Path=Manager}​​​​​​​​">
@@ -39,7 +45,7 @@ __Sample Section Single Value__
     </my:Properties>
 </my:Control>
 ```
-__Sample Section Multi Value__
+## Sample Section Multi Value
 
 ```
 <my:Control my:Name="multiSelectionIdentityPicker" my:TypeName="UocIdentityPicker" my:Caption="A multi Selection Identity Picker" my:Description="The user is allowed to select more than one entry here" my:RightsLevel="{​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​Binding Source=rights, Path=ExplicitMember}​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​">
@@ -64,6 +70,8 @@ __Sample Section Multi Value__
 
 ### No Display Name Object
 
-If the referenced Object is shown as⟨ No Display Name ⟩ the current user either has no rights to read the object or the displayname of the object. Minimum permissions required to see the referenced objects displayname are__Read__permissions for following attributes of the referenced object:__ObjectType, ObjectID, DisplayName__.
+If the referenced Object is shown as ⟨ No Display Name ⟩ the current user either has no rights to read the object or the displayname of the object. 
+Minimum permissions required to see the referenced objects displayname are **Read** permissions for following attributes of the referenced object: ObjectType, ObjectID, DisplayName.
+
 <img width="317" alt="img-43-ef36dca3ffe040b29ec4d90054dbad30" src="https://github.com/manuelkirsch/identitydirector/assets/14841731/2164b4c6-a74b-462a-af5c-18da3f61db5d">
 
