@@ -62,7 +62,8 @@ __Sample Section Multi Value__
 </my:Control>
 ```
 
-<<<CANNOT CONVERT h2>>>### No Display Name Object
+### No Display Name Object
 
 If the referenced Object is shown as⟨ No Display Name ⟩ the current user either has no rights to read the object or the displayname of the object. Minimum permissions required to see the referenced objects displayname are__Read__permissions for following attributes of the referenced object:__ObjectType, ObjectID, DisplayName__.
-​​​​​​​![](img-43-ef36dca3ffe040b29ec4d90054dbad30.png)
+<img width="317" alt="img-43-ef36dca3ffe040b29ec4d90054dbad30" src="https://github.com/manuelkirsch/identitydirector/assets/14841731/2164b4c6-a74b-462a-af5c-18da3f61db5d">
+
