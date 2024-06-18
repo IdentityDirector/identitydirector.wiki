@@ -14,17 +14,17 @@ Selected Value required
 
 Filter UocDropDownList:
 ```
-			<my:Control my:Name="Location" my:TypeName="UocDropDownList" my:Caption="{Binding Source=schema, Path=Location.DisplayName}" my:Description="{Binding Source=schema, Path=Location.Description}" my:RightsLevel="{Binding Source=rights, Path=Location}" my:Visible="%EXP_{Binding Source=object, Path=CompanyRef, Mode=TwoWay}!=''_END%">
-				<my:Properties>
-					<my:Property my:Name="ValuePath" my:Value="ObjectID"/>
-					<my:Property my:Name="CaptionPath" my:Value="DisplayName"/>
-					<my:Property my:Name="HintPath" my:Value="Description"/>
-					<my:Property my:Name="ItemSource" my:Value="Custom"/>
-					<my:Property my:Name="Required" my:Value="true"/>
-					<my:Property my:Name="Filter" my:Value="%EXP_MUSTAPPLY_'/Location[Companies=\''+{Binding Source=object, Path=CompanyRef, Mode=TwoWay}+'\']'_END%"/>
-					<my:Property my:Name="SelectedValue" my:Value="{Binding Source=object, Path=Location, Mode=TwoWay}"/>
-				</my:Properties>
-			</my:Control>
+<my:Control my:Name="Location" my:TypeName="UocDropDownList" my:Caption="{Binding Source=schema, Path=Location.DisplayName}" my:Description="{Binding Source=schema, Path=Location.Description}" my:RightsLevel="{Binding Source=rights, Path=Location}" my:Visible="%EXP_{Binding Source=object, Path=CompanyRef, Mode=TwoWay}!=''_END%">
+	<my:Properties>
+		<my:Property my:Name="ValuePath" my:Value="ObjectID"/>
+		<my:Property my:Name="CaptionPath" my:Value="DisplayName"/>
+		<my:Property my:Name="HintPath" my:Value="Description"/>
+		<my:Property my:Name="ItemSource" my:Value="Custom"/>
+		<my:Property my:Name="Required" my:Value="true"/>
+		<my:Property my:Name="Filter" my:Value="%EXP_MUSTAPPLY_'/Location[Companies=\''+{Binding Source=object, Path=CompanyRef, Mode=TwoWay}+'\']'_END%"/>
+		<my:Property my:Name="SelectedValue" my:Value="{Binding Source=object, Path=Location, Mode=TwoWay}"/>
+	</my:Properties>
+</my:Control>
 ```
 Cascaded:
 ```
