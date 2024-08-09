@@ -43,3 +43,14 @@ __Old properties without function__
     </my:Properties>
 </my:Control>
 ```
+
+Example when using Multivalue Reference attributes
+```
+<my:Control my:Name="IndividualGroupList" my:TypeName="UocListView" my:Caption="Individual Groups" my:Description="" my:RightsLevel="{Binding Source=rights, Path=Groups}">
+	<my:Properties>
+		<my:Property my:Name="ColumnsToDisplay" my:Value="DisplayName,AccountName"/>
+		<my:Property my:Name="UsageKeywords" my:Value="RCDCIndividualGroup"/>
+		<my:Property my:Name="SelectedValue" my:Value="{Binding Source=object, Path=Groups}"/>
+	</my:Properties>
+</my:Control>
+```
