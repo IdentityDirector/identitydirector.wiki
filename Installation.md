@@ -5,6 +5,7 @@
 -   Windows Server 2016
 -   Windows Server 2019
 -   Windows Server 2022
+-   Windows Server 2025
 -   SQL Server (As supported by MIM Service) [https://docs.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms](https://docs.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms)
 -   Microsoft Identity Manager (MIM 2016 SP2 or higher)
 -   IIS 6.5
