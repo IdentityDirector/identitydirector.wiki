@@ -30,8 +30,8 @@ As of version 2022.41.0 Identity Director no longer supports IE9, IE10, IE11 and
     -   Add MIME Type .woff2 font/woff2
 -   MIM Service  (MIM 2016 SP2 or higher) (Installed with MIM Admin Service Account)
 -   Identity Director Service Account Configuration (needed for Kerberos authentication)
-    -   SPN: SETSPN –S HTTP/_ServernameOrDNS_  _Domain_\_AccountNameIdentityDirectorServiceAccount_
-    -   SPN: SETSPN –S FIMService/_ServernameOrDNS_  _Domain_\_AccountNameMIMServiceAccount_
+    -   SPN: setspn -s HTTP/_ServernameOrDNS_  _Domain_\_AccountNameIdentityDirectorServiceAccount_
+    -   SPN: setspn -s FIMService/_ServernameOrDNS_  _Domain_\_AccountNameMIMServiceAccount_
     -   Delegation: Identity Director Service Account -> MIM Service Account
     -   Delegation: MIM Service Account -> MIM Service Account
 
