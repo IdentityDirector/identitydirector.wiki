@@ -3,7 +3,7 @@
 ### Big Data Upload
 
 To upload Picture greater then ??? KB use the following configuration in the web.config.
-Then files up to 2 GB are possible
+Then files up to 2 GB are possible.
 This is set by default.
 
 ```
