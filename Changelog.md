@@ -1,15 +1,15 @@
-### Identity Director 2024.17.0
+### Identity Director 2025.8.2
 
 **Features**
 
--
+- UI Modules
+- EmailTemplate Used In Tab
 
 
 **Bugfixes**
 
-- UocProcessDesigner - ID Generator Activity Bugfix
--
+- miscellaneous
 
 **Localization**
 
--
+- Better German Localization for CSV Export Dialog
