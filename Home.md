@@ -15,10 +15,10 @@ It is an powerful solution accelerator for MIM that provides an state of the art
 * Microsoft Identity Manager (MIM) 2016 SP2 - 4.6.34.0 or higher
 
 # Release Notes
-The release notes of the latest release can be found at [Changelog](https://github.com/manuelkirsch/identitydirector/wiki/Changelog)
+The release notes of the latest release can be found at [Changelog](https://github.com/IdentityDirector/identitydirector/wiki/Changelog)
 
 # Documentation
-For more details and information on utilizing Identity Director please refer to the documentation in the [Identity Director Wiki](https://github.com/manuelkirsch/identitydirector/wiki).
+For more details and information on utilizing Identity Director please refer to the documentation in the [Identity Director Wiki](https://github.com/IdentityDirector/identitydirector/wiki).
 
 # Support
 For questions on Identity Director software / deployment / post-deployment support please see the homepage: [Identity Director](https://www.identitydirector.com/)
