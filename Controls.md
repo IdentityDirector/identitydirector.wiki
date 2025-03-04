@@ -9,7 +9,7 @@ my:Name|This attribute is not used by Identity Director.|optional|
 my:RightsLevel|This attribute is used to link the access rights of the MIM Service, if not used the system will expect full control.|optional but recommended - default:full control|
 
 #### Examples
-![image](https://github.com/manuelkirsch/identitydirector/assets/14841731/ecfcd38c-955a-47b9-a41b-fa881c52995b)
+![image](https://github.com/IdentityDirector/identitydirector/assets/14841731/ecfcd38c-955a-47b9-a41b-fa881c52995b)
 
 
 ### Default Properties
@@ -57,35 +57,35 @@ Control|Description|
 [Textbox][UocTextBox]|This is a simple text box that supports string-type input.|      
 [Summary][UocSummary]||      
 
-[UocActionBar]: https://github.com/manuelkirsch/identitydirector/wiki/UocActionBar
-[UocAttributeFlowControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocAttributeFlowControl
-[UocCaptionControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocCaptionControl
-[UocCheckBox]: https://github.com/manuelkirsch/identitydirector/wiki/UocCheckBox
-[UocColorPicker]: https://github.com/manuelkirsch/identitydirector/wiki/UocColorPicker
-[UocCommonMultiValueControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocCommonMultiValueControl
-[UocConnectedSystemScopeControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocConnectedSystemScopeControl
-[UocData]: https://github.com/manuelkirsch/identitydirector/wiki/UocData
-[UocDateTimeControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocDateTimeControl
-[UocDropDownList]: https://github.com/manuelkirsch/identitydirector/wiki/UocDropDownList
-[UocFileDownload]: https://github.com/manuelkirsch/identitydirector/wiki/UocFileDownload
-[UocFileUpload]: https://github.com/manuelkirsch/identitydirector/wiki/UocFileUpload
-[UocFilterBuilder]: https://github.com/manuelkirsch/identitydirector/wiki/UocFilterBuilder
-[UocHyperLink]: https://github.com/manuelkirsch/identitydirector/wiki/UocHyperLink
-[UocIcon]: https://github.com/manuelkirsch/identitydirector/wiki/UocIcon
-[UocIdentityPicker]: https://github.com/manuelkirsch/identitydirector/wiki/UocIdentityPicker
-[UocLabel]: https://github.com/manuelkirsch/identitydirector/wiki/UocLabel
-[UocListView]: https://github.com/manuelkirsch/identitydirector/wiki/UocListView
-[UocMarkdownArea]: https://github.com/manuelkirsch/identitydirector/wiki/UocMarkdownArea
-[UocMultiSelect]: https://github.com/manuelkirsch/identitydirector/wiki/UocMultiSelect
-[UocNumericBox]: https://github.com/manuelkirsch/identitydirector/wiki/UocNumericBox
-[UocOutboundScopeFilterControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocOutboundScopeFilterControl
-[UocPictureBox]: https://github.com/manuelkirsch/identitydirector/wiki/UocPictureBox
-[UocProcessDesigner]: https://github.com/manuelkirsch/identitydirector/wiki/UocProcessDesigner
-[UocRadioButtonList]: https://github.com/manuelkirsch/identitydirector/wiki/UocRadioButtonList
-[UocRelationshipCriteriaControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocRelationshipCriteriaControl
-[UocRequestSummary]: https://github.com/manuelkirsch/identitydirector/wiki/UocRequestSummary
-[UocSimpleRadioButton]: https://github.com/manuelkirsch/identitydirector/wiki/UocSimpleRadioButton
-[UocSlider]: https://github.com/manuelkirsch/identitydirector/wiki/UocSlider
-[UocSyncRuleParameterControl]: https://github.com/manuelkirsch/identitydirector/wiki/UocSyncRuleParameterControl
-[UocTextBox]: https://github.com/manuelkirsch/identitydirector/wiki/UocTextBox
-[UocSummary]: https://github.com/manuelkirsch/identitydirector/wiki/UocSummary
+[UocActionBar]: https://github.com/IdentityDirector/identitydirector/wiki/UocActionBar
+[UocAttributeFlowControl]: https://github.com/IdentityDirector/identitydirector/wiki/UocAttributeFlowControl
+[UocCaptionControl]: https://github.com/IdentityDirector/identitydirector/wiki/UocCaptionControl
+[UocCheckBox]: https://github.com/IdentityDirector/identitydirector/wiki/UocCheckBox
+[UocColorPicker]: https://github.com/IdentityDirector/identitydirector/wiki/UocColorPicker
+[UocCommonMultiValueControl]: https://github.com/IdentityDirector/identitydirector/wiki/UocCommonMultiValueControl
+[UocConnectedSystemScopeControl]: https://github.com/IdentityDirector/identitydirector/wiki/UocConnectedSystemScopeControl
+[UocData]: https://github.com/IdentityDirector/identitydirector/wiki/UocData
+[UocDateTimeControl]: https://github.com/IdentityDirector/identitydirector/wiki/UocDateTimeControl
+[UocDropDownList]: https://github.com/IdentityDirector/identitydirector/wiki/UocDropDownList
+[UocFileDownload]: https://github.com/IdentityDirector/identitydirector/wiki/UocFileDownload
+[UocFileUpload]: https://github.com/IdentityDirector/identitydirector/wiki/UocFileUpload
+[UocFilterBuilder]: https://github.com/IdentityDirector/identitydirector/wiki/UocFilterBuilder
+[UocHyperLink]: https://github.com/IdentityDirector/identitydirector/wiki/UocHyperLink
+[UocIcon]: https://github.com/IdentityDirector/identitydirector/wiki/UocIcon
+[UocIdentityPicker]: https://github.com/IdentityDirector/identitydirector/wiki/UocIdentityPicker
+[UocLabel]: https://github.com/IdentityDirector/identitydirector/wiki/UocLabel
+[UocListView]: https://github.com/IdentityDirector/identitydirector/wiki/UocListView
+[UocMarkdownArea]: https://github.com/IdentityDirector/identitydirector/wiki/UocMarkdownArea
+[UocMultiSelect]: https://github.com/IdentityDirector/identitydirector/wiki/UocMultiSelect
+[UocNumericBox]: https://github.com/IdentityDirector/identitydirector/wiki/UocNumericBox
+[UocOutboundScopeFilterControl]: https://github.com/IdentityDirector/identitydirector/wiki/UocOutboundScopeFilterControl
+[UocPictureBox]: https://github.com/IdentityDirector/identitydirector/wiki/UocPictureBox
+[UocProcessDesigner]: https://github.com/IdentityDirector/identitydirector/wiki/UocProcessDesigner
+[UocRadioButtonList]: https://github.com/IdentityDirector/identitydirector/wiki/UocRadioButtonList
+[UocRelationshipCriteriaControl]: https://github.com/IdentityDirector/identitydirector/wiki/UocRelationshipCriteriaControl
+[UocRequestSummary]: https://github.com/IdentityDirector/identitydirector/wiki/UocRequestSummary
+[UocSimpleRadioButton]: https://github.com/IdentityDirector/identitydirector/wiki/UocSimpleRadioButton
+[UocSlider]: https://github.com/IdentityDirector/identitydirector/wiki/UocSlider
+[UocSyncRuleParameterControl]: https://github.com/IdentityDirector/identitydirector/wiki/UocSyncRuleParameterControl
+[UocTextBox]: https://github.com/IdentityDirector/identitydirector/wiki/UocTextBox
+[UocSummary]: https://github.com/IdentityDirector/identitydirector/wiki/UocSummary
