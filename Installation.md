@@ -110,6 +110,7 @@ Open Identity Director in the browser with the MIM Admin service account.
 
 Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/EsCnhwLfN3JAot-sAgQFVM8Blh4-r_xeuTH9fFirC640WA?e=HRYHI5).
 
+This is not mandatory.
 The Identity Director portal is only available via https. To redirect users to the https site a seperate redirect site is necessary. Create a new IIS website named 'Redirect' and use the automatically created Application pool. Use 'C:\inetpub\Redirect' as physical path.
 
 Copy the content of the Redirect package to the Redirect folder and change IDPORTALDNS in the index.html to the DNS name of the Identity Director site.
