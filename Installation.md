@@ -61,13 +61,13 @@ If MIM Portal is already installed this can be the Sharepoint Pool Service accou
     1.  add useAppPoolCredentials="true" to windowsAuthentication section in location path "Identity Director"
 ![image](https://github.com/user-attachments/assets/040857e4-3d05-48c1-ac1f-d94246510fd9)
 
-## Step 2 (Identity Director Website)
+## Step 2 (Identity Director)
 
 Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/EtfNnJCLmdtAjR2xIIElGoEBejNKxoFg-iTeF7M1DUJSZw?e=z6Ujrb).
 
 1.  Unzip latest install package
 2.  **Create a backup of the FIMService database**
-3.  Copy the content of 'Identity Director Website' to the website directory (C:\inetpub\IdentityDirector)
+3.  Copy the root content of 'Identity Director' to the website directory (C:\inetpub\IdentityDirector)
 
 ## Step 3 (Install Identity Director Workflows)
 
