@@ -77,7 +77,7 @@ All existing files can be overwritten.
 Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/EnaMxRaCX4hLlBp1Pjqi8-4BCU84jZm37ZgpSjtV8R6rrg?e=efRyVX).
 
 1.  Unzip latest install package
-2.  Open a new Powershell session
+2.  Open a new Powershell session as Local Server Administrator
 3.  Go To 'Identity Director Workflows'
 4.  Run  Register.ps1 as Local Server Administrator
 5.  Check the result for the message "**Assembly successfully added to the cache**" which should appear 5 times!
