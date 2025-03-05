@@ -30,6 +30,7 @@ As of version 2022.41.0 Identity Director no longer supports IE9, IE10, IE11 and
     -   Add MIME Type .woff2 font/woff2
 -   MIM Service  (MIM 2016 SP2 or higher) (Installed with MIM Admin Service Account)
 -   Identity Director Service Account Configuration (needed for Kerberos authentication)
+If MIM Portal is already installed this can be the Sharepoint Pool Service account
     -   SPN: setspn -s HTTP/_ServernameOrDNS_  _Domain_\_AccountNameIdentityDirectorServiceAccount_
     -   SPN: setspn -s FIMService/_ServernameOrDNS_  _Domain_\_AccountNameMIMServiceAccount_
     -   Delegation: Identity Director Service Account -> MIM Service Account
@@ -44,7 +45,7 @@ As of version 2022.41.0 Identity Director no longer supports IE9, IE10, IE11 and
 2.  Advanced App Pool Settings
     1.  Start Mode: Always Running
     2.  Identity: Identity Director Service Account or SharepointPoolAccount or MIM Service Account (in this order) type it with Domain
-3.  Remove default website
+3.  Remove default website (Not mandatory, but recommended. At least there should be no existing bindings to Port 80 or 443)
 4.  Add new website
     1.  Name: IdentityDirector
     2.  AppPool: Use the previously created app pool
@@ -58,6 +59,7 @@ As of version 2022.41.0 Identity Director no longer supports IE9, IE10, IE11 and
     3.  Enable Windows Authentication
 7.  Update C:\Windows\system32\inetsrv\config\applicationHost.config
     1.  add useAppPoolCredentials="true" to windowsAuthentication section in location path "Identity Director"
+![image](https://github.com/user-attachments/assets/040857e4-3d05-48c1-ac1f-d94246510fd9)
 
 ## Step 2 (Identity Director Website)
 
