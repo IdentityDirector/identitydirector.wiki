@@ -28,8 +28,6 @@ This comprehensive guide covers all deployment scenarios for Identity Director, 
 - Microsoft Identity Manager (MIM) 2016 SP2 - 4.6.34.0 or higher
 - IIS 10.0 or higher
 - .NET Framework 4.8 (backend)
-- Node.js 16.x or 18.x LTS (for frontend development)
-- Angular 14.2.x (frontend framework)
 
 ### Supported Browsers
 | Browser | Minimum Version | Status |
@@ -53,12 +51,6 @@ This comprehensive guide covers all deployment scenarios for Identity Director, 
 - .NET Framework 4.8 (for Identity Director)
 - SQL Native Client
 - Visual C++ Redistributable 2015-2022
-
-#### Frontend Development (Optional)
-- Node.js 16.x or 18.x LTS
-- npm 8.x or higher
-- Angular CLI 14.2.x (`npm install -g @angular/cli@14.2`)
-- VS Code or preferred IDE
 
 #### IIS Features
 Enable the following Windows features:
