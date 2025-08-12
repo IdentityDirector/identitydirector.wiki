@@ -12,13 +12,13 @@
 
 ## 📖 Core Documentation
 * [**Dialog Configuration Language**](https://github.com/IdentityDirector/identitydirector/wiki/Dialog-Configuration-Language) 📋
+	* [Expressions](https://github.com/IdentityDirector/identitydirector/wiki/Expressions)
+	* [Environment Variables](https://github.com/IdentityDirector/identitydirector/wiki/Environment-Variables)
+	* [Data Sources And Bindings](https://github.com/IdentityDirector/identitydirector/wiki/Data-Sources---Bindings)
+	* [Localization](https://github.com/IdentityDirector/identitydirector/wiki/Localization)
+	* [Panel](https://github.com/IdentityDirector/identitydirector/wiki/Panel)
+	* [Groupings](https://github.com/IdentityDirector/identitydirector/wiki/Groupings)
 * [**XML Schema Reference**](https://github.com/IdentityDirector/identitydirector/wiki/XML-Schema-Reference) 🔧
-* [Expressions](https://github.com/IdentityDirector/identitydirector/wiki/Expressions)
-* [Environment Variables](https://github.com/IdentityDirector/identitydirector/wiki/Environment-Variables)
-* [Data Sources And Bindings](https://github.com/IdentityDirector/identitydirector/wiki/Data-Sources---Bindings)
-* [Localization](https://github.com/IdentityDirector/identitydirector/wiki/Localization)
-* [Panel](https://github.com/IdentityDirector/identitydirector/wiki/Panel)
-* [Groupings](https://github.com/IdentityDirector/identitydirector/wiki/Groupings)
 
 ## 🎛️ Controls Reference
 * [**Control Properties Matrix**](https://github.com/IdentityDirector/identitydirector/wiki/Control-Properties-Matrix) 📊
