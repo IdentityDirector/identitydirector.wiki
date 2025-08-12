@@ -78,26 +78,6 @@ This comprehensive guide helps organizations migrate from Microsoft Identity Man
 | my:Events | - | Not needed (auto-handled) |
 | my:CustomData | - | Use Properties |
 
-### Expression Syntax Differences
-
-#### MIM Portal RCDC
-```xml
-<!-- Visibility expression -->
-<my:Visible>{Binding Source=schema, Path=EmployeeType.Value, Mode=OneWay} = 'Contractor'</my:Visible>
-
-<!-- Concatenation -->
-<my:Value>{Binding Source=object, Path=FirstName, Mode=OneWay} + ' ' + {Binding Source=object, Path=LastName, Mode=OneWay}</my:Value>
-```
-
-#### Identity Director
-```xml
-<!-- Visibility expression -->
-<my:Visible>%EXP_{Binding Source=object, Path=EmployeeType} == 'Contractor'_END%</my:Visible>
-
-<!-- Concatenation -->
-<my:Value>%EXP_{Binding Source=object, Path=FirstName} + ' ' + {Binding Source=object, Path=LastName}_END%</my:Value>
-```
-
 ## Step-by-Step Migration Process
 
 ### Phase 1: Environment Setup
