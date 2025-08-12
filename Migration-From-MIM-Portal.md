@@ -35,28 +35,13 @@ This comprehensive guide helps organizations migrate from Microsoft Identity Man
 
 ## Pre-Migration Assessment
 
-### Inventory Checklist
-
-```
-□ List all ObjectVisualizationConfiguration resources
-□ Document custom RCDCs
-□ Identify workflow dependencies
-□ Map custom portal pages
-□ Document portal customizations
-□ List integrated systems
-□ Review user permissions
-□ Assess data volume
-```
-
 ### Compatibility Check
 
 | Component | MIM Portal | Identity Director | Action Required |
 |-----------|------------|-------------------|-----------------|
 | RCDC XML | ✅ Supported | ✅ Supported | None |
 | Custom Workflows | ✅ MIMWAL | ✅ MIMWAL | None |
-| Portal Branding | CSS/Master Pages | Themes/CSS | Recreate theme |
-| Custom Pages | ASPX | Angular Components | Rebuild |
-| Web Parts | SharePoint | Not applicable | Find alternatives |
+| Portal Branding | CSS/Pictures | Color/Text | Configure |
 | Authentication | Windows/Forms | Windows/ADFS/Azure AD | Configure |
 
 ## RCDC to Dialog Configuration Mapping
@@ -79,7 +64,7 @@ This comprehensive guide helps organizations migrate from Microsoft Identity Man
 | UocFileDownload | UocFileDownload | ✅ Direct mapping |
 | UocFileUpload | UocFileUpload | ✅ Enhanced |
 | UocFilterBuilder | UocFilterBuilder | ✅ Enhanced UI |
-| UocHtmlSummary | UocHtmlSummary | ⚠️ Limited support |
+| UocHtmlSummary | UocHtmlSummary | ✅ Enhanced UI |
 | UocCaptionControl | UocCaptionControl | ✅ Direct mapping |
 
 ### Property Mappings
@@ -90,8 +75,7 @@ This comprehensive guide helps organizations migrate from Microsoft Identity Man
 | my:PromptedValue | DefaultValue | Simplified syntax |
 | my:Hint | my:Hint | Moved to control level |
 | my:HintPath | - | Use my:Hint with binding |
-| my:ExpandedView | ExpandArea | Renamed |
-| my:Events | - | Not supported |
+| my:Events | - | Not needed (auto-handled) |
 | my:CustomData | - | Use Properties |
 
 ### Expression Syntax Differences
