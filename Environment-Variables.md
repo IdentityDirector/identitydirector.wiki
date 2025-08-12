@@ -86,27 +86,9 @@ Create dynamic filters:
 <my:Property my:Name="Filter" 
              my:Value="/Person[Manager='%LoginID%']"/>
 
-<!-- Filter for items expiring within 30 days -->
-<my:Property my:Name="Filter" 
-             my:Value="/Request[ExpirationDate < '%FromToday_30%' and ExpirationDate > '%Today%']"/>
-
 <!-- Filter based on current resource's department -->
 <my:Property my:Name="Filter" 
              my:Value="/Person[Department='%Attribute_Department%']"/>
-```
-
-### 4. Validation Rules
-
-Dynamic validation based on context:
-
-```xml
-<!-- Ensure date is in the future -->
-<my:Property my:Name="ValidationExpression" 
-             my:Value="%EXP_%VALUE% > '%Today%'_END%"/>
-
-<!-- Validate against current user's department -->
-<my:Property my:Name="ValidationExpression" 
-             my:Value="%EXP_%VALUE% == '%Attribute_Department%'_END%"/>
 ```
 
 ## Common Patterns
@@ -201,82 +183,6 @@ Dynamic validation based on context:
 </my:Control>
 ```
 
-## Advanced Usage
-
-### Combining Multiple Variables
-
-```xml
-<!-- Complex filter with multiple variables -->
-<my:Property my:Name="Filter" 
-             my:Value="/Request[Creator='%LoginID%' and 
-                      CreatedTime > '%FromToday_-30%' and 
-                      Target='%ObjectID%']"/>
-
-<!-- Conditional default based on multiple factors -->
-<my:Property my:Name="DefaultValue" 
-             my:Value="%EXP_{Binding Source=user, Path=Department} == '%Attribute_Department%' ? 
-                      '%LoginID%' : '%Attribute_Manager%'_END%"/>
-```
-
-### Dynamic Property Values
-
-```xml
-<!-- Dynamic max length based on attribute -->
-<my:Control my:TypeName="UocTextBox">
-  <my:Properties>
-    <my:Property my:Name="MaxLength" my:Value="%Attribute_MaxFieldLength%"/>
-  </my:Properties>
-</my:Control>
-
-<!-- Dynamic visibility period -->
-<my:Control my:Visible="%EXP_{Binding Source=object, Path=CreatedTime} > '%FromToday_-%Attribute_RetentionDays%%'_END%">
-  <!-- Control properties -->
-</my:Control>
-```
-
-### Calculated Defaults
-
-```xml
-<!-- Review date based on priority -->
-<my:Property my:Name="DefaultValue" 
-             my:Value="%EXP_{Binding Source=object, Path=Priority} == 'High' ? 
-                      '%FromToday_7%' : '%FromToday_30%'_END%"/>
-
-<!-- Expiration based on employee type -->
-<my:Property my:Name="DefaultValue" 
-             my:Value="%EXP_{Binding Source=object, Path=EmployeeType} == 'Contractor' ? 
-                      '%FromToday_90%' : 
-                      {Binding Source=object, Path=EmployeeType} == 'Temp' ? 
-                      '%FromToday_180%' : '%FromToday_365%'_END%"/>
-```
-
-## Special Considerations
-
-### Null Handling
-
-Environment variables that reference non-existent attributes return null:
-
-```xml
-<!-- Check if attribute variable exists -->
-<my:Control my:Visible="%EXP_'%Attribute_CustomField%' != null_END%">
-  <!-- Control only visible if CustomField exists -->
-</my:Control>
-```
-
-### Type Conversion
-
-Variables are returned as strings and may need conversion:
-
-```xml
-<!-- Date comparison requires proper formatting -->
-<my:Property my:Name="ValidationExpression" 
-             my:Value="%EXP_Date.parse(%VALUE%) > Date.parse('%Today%')_END%"/>
-
-<!-- Numeric comparison -->
-<my:Property my:Name="ValidationExpression" 
-             my:Value="%EXP_parseInt(%VALUE%) > parseInt('%Attribute_MinValue%')_END%"/>
-```
-
 ### Performance Impact
 
 - **LoginID/LoginDomain**: Cached, minimal impact
@@ -284,62 +190,6 @@ Variables are returned as strings and may need conversion:
 - **Attribute_X**: Requires attribute lookup, use sparingly
 - **ObjectID**: Cached, minimal impact
 
-## Common Use Cases
-
-### 1. Approval Workflows
-
-```xml
-<!-- Default approver hierarchy -->
-<my:Control my:TypeName="UocIdentityPicker"
-            my:Caption="Primary Approver">
-  <my:Properties>
-    <my:Property my:Name="DefaultValue" 
-                 my:Value="%EXP_{Binding Source=object, Path=RequestType} == 'Standard' ? 
-                          '%Attribute_Manager%' : '%LoginID%'_END%"/>
-  </my:Properties>
-</my:Control>
-```
-
-### 2. Time-Based Access
-
-```xml
-<!-- Temporary elevated access -->
-<my:Control my:TypeName="UocDateTimeControl"
-            my:Caption="Elevated Access Until">
-  <my:Properties>
-    <my:Property my:Name="DefaultValue" my:Value="%FromToday_1%"/>
-    <my:Property my:Name="MinValue" my:Value="%Today%"/>
-    <my:Property my:Name="MaxValue" my:Value="%FromToday_7%"/>
-  </my:Properties>
-</my:Control>
-```
-
-### 3. Self-Service Scenarios
-
-```xml
-<!-- Show only user's own requests -->
-<my:Control my:TypeName="UocListView"
-            my:Caption="My Requests">
-  <my:Properties>
-    <my:Property my:Name="ListFilter" 
-                 my:Value="/Request[Creator='%LoginID%' and CreatedTime > '%FromToday_-90%']"/>
-  </my:Properties>
-</my:Control>
-```
-
-### 4. Delegation Patterns
-
-```xml
-<!-- Delegate if manager is current user -->
-<my:Control my:TypeName="UocIdentityPicker"
-            my:Caption="Delegate To"
-            my:Visible="%EXP_{Binding Source=object, Path=Manager} == '%LoginID%'_END%">
-  <my:Properties>
-    <my:Property my:Name="Filter" 
-                 my:Value="/Person[Manager='%LoginID%']"/>
-  </my:Properties>
-</my:Control>
-```
 
 ## Debugging Tips
 
@@ -373,15 +223,11 @@ Variables are returned as strings and may need conversion:
 ## Best Practices
 
 1. **Cache Attribute Variables**: Don't repeatedly use %Attribute_X% in complex expressions
-2. **Validate Date Ranges**: Always set min/max when using date variables
-3. **Handle Null Cases**: Check if attribute variables exist before use
 4. **Use Appropriate Types**: Ensure variable types match expected control values
 5. **Test with Different Users**: Variables resolve differently per user context
-6. **Document Custom Attributes**: When using %Attribute_X%, document required attributes
 
 ## Next Steps
 
 - [Expressions](Expressions) - Using variables in expressions
 - [Data Sources and Bindings](Data-Sources---Bindings) - Data binding patterns
 - [Dialog Configuration Language](Dialog-Configuration-Language) - Complete XML reference
-- [Advanced Patterns](Advanced-Patterns) - Complex implementation scenarios
