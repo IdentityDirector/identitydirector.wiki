@@ -91,20 +91,6 @@ This comprehensive guide helps organizations migrate from Microsoft Identity Man
 | Permissions ignored | All fields editable | Add RightsLevel bindings |
 | Workflows not firing | No requests created | Check MPR/Workflow configuration |
 
-## Feature Comparison Matrix
-
-| Feature | MIM Portal | Identity Director | Migration Impact |
-|---------|------------|-------------------|------------------|
-| **UI Framework** | SharePoint 2016 | Angular 14 | Full UI refresh |
-| **Browser Support** | IE11, Edge Legacy | Modern browsers | Better compatibility |
-| **Mobile Support** | Limited | Full responsive | Improved mobile UX |
-| **Search** | Basic | Advanced with filters | Enhanced productivity |
-| **Bulk Operations** | Limited | Full support | New capability |
-| **Export** | XML only | CSV, JSON, XML | More options |
-| **Themes** | SharePoint themes | Material Design | Modern look |
-| **Performance** | Page reloads | SPA with caching | Faster |
-| **Customization** | ASPX pages | Angular components | Different approach |
-| **Authentication** | Windows/Forms | Windows/ADFS/OAuth | More options |
 
 ## Best Practices
 
