@@ -112,19 +112,6 @@ Wraps values with XML filter prefix/postfix for Set and Group filters.
 </my:Control>
 ```
 
-### Conditional Default Values
-
-```xml
-<!-- Set default based on employee type -->
-<my:Property my:Name="DefaultValue" 
-             my:Value="%EXP_{Binding Source=object, Path=EmployeeType} == 'Contractor' ? '90' : '365'_END%"/>
-
-<!-- Generate email from name -->
-<my:Property my:Name="DefaultValue" 
-             my:Value="%EXP_{Binding Source=object, Path=FirstName} + '.' + 
-                      {Binding Source=object, Path=LastName} + '@contoso.com'_END%"/>
-```
-
 ### Cascading Field Dependencies
 
 ```xml
@@ -141,7 +128,7 @@ Wraps values with XML filter prefix/postfix for Set and Group filters.
 <!-- Show field only when parent field has value -->
 <my:Control my:TypeName="UocTextBox"
             my:Caption="Building"
-            my:Visible="%EXP_{Binding Source=object, Path=Office} != null AND {Binding Source=object, Path=Office} != ''_END%">
+            my:Visible="%EXP_{Binding Source=object, Path=Office} != ''_END%">
   <my:Properties>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=Building}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=Building}"/>
@@ -207,76 +194,27 @@ Expressions have access to various binding sources:
 %EXP_{Binding Source=schema, Path=AccountName.Required} == 'true'_END%
 ```
 
-## Null and Empty Handling
-
-Always check for null values to prevent expression errors:
-
-```xml
-<!-- Check for null -->
-%EXP_{Binding Source=object, Path=Manager} != null_END%
-
-<!-- Check for empty string -->
-%EXP_{Binding Source=object, Path=Description} != ''_END%
-
-<!-- Check for null OR empty -->
-%EXP_{Binding Source=object, Path=Notes} != null AND {Binding Source=object, Path=Notes} != ''_END%
-
-<!-- Safe concatenation with null check -->
-%EXP_{Binding Source=object, Path=FirstName} != null ? 
-     {Binding Source=object, Path=FirstName} + ' ' + {Binding Source=object, Path=LastName} : 
-     {Binding Source=object, Path=LastName}_END%
-```
-
 ## Multi-Value Attribute Handling
 
 When working with multi-value attributes:
 
 ```xml
 <!-- Check if multi-value contains any value -->
-%EXP_{Binding Source=object, Path=ProxyAddresses} != null_END%
+%EXP_{Binding Source=object, Path=ProxyAddresses} != ''_END%
 
 <!-- First value comparison (only first value is checked) -->
 %EXP_{Binding Source=object, Path=ProxyAddresses} == 'smtp:user@contoso.com'_END%
 
-<!-- Check count (requires custom function) -->
-%EXP_{Binding Source=object, Path=MemberOf.Count} > 0_END%
-```
 
 ## Performance Best Practices
 
 ### DO:
 ✅ Keep expressions simple and readable
-✅ Check for null values before operations
 ✅ Use MUSTAPPLY_ for filter building
-✅ Cache complex calculations in properties
 ✅ Test with various data states
 
 ### DON'T:
-❌ Nest expressions more than 3 levels deep
-❌ Perform heavy calculations in visibility expressions
-❌ Forget null checks
 ❌ Use expressions when simple bindings suffice
-❌ Mix AND/OR without parentheses
-
-### Optimization Examples
-
-```xml
-<!-- GOOD: Simple, direct comparison -->
-<my:Control my:Visible="%EXP_{Binding Source=object, Path=Status} == 'Active'_END%"/>
-
-<!-- AVOID: Complex nested logic -->
-<my:Control my:Visible="%EXP_({Binding Source=object, Path=Status} == 'Active' AND 
-                        {Binding Source=object, Path=Department} == 'IT') AND 
-                        ({Binding Source=object, Path=Level} > 3 OR 
-                         {Binding Source=user, Path=IsAdmin} == 'true')_END%"/>
-
-<!-- BETTER: Break into multiple conditions -->
-<my:Grouping my:Visible="%EXP_{Binding Source=object, Path=Status} == 'Active'_END%">
-  <my:Control my:Visible="%EXP_{Binding Source=object, Path=Department} == 'IT'_END%">
-    <!-- Nested control with simpler expression -->
-  </my:Control>
-</my:Grouping>
-```
 
 ## Common Use Cases
 
@@ -298,36 +236,6 @@ When working with multi-value attributes:
 </my:Grouping>
 ```
 
-### Approval Workflows
-
-```xml
-<!-- Show approval section for pending requests -->
-<my:Control my:TypeName="UocRadioButtonList"
-            my:Caption="Approval Decision"
-            my:Visible="%EXP_{Binding Source=object, Path=ApprovalStatus} == 'Pending' AND 
-                        {Binding Source=object, Path=Approver} == '%LoginID%'_END%">
-  <my:Options>
-    <my:Option my:Caption="Approve" my:Value="Approved"/>
-    <my:Option my:Caption="Reject" my:Value="Rejected"/>
-  </my:Options>
-</my:Control>
-```
-
-### Data Validation
-
-```xml
-<!-- Validate email domain -->
-<my:Control my:TypeName="UocTextBox"
-            my:Caption="Email"
-            my:Enabled="%EXP_{Binding Source=object, Path=EmailDomain} == 'contoso.com'_END%">
-  <my:Properties>
-    <my:Property my:Name="ValidationExpression" 
-                 my:Value="%EXP_%VALUE%.endsWith('@contoso.com')_END%"/>
-    <my:Property my:Name="ValidationErrorMessage" 
-                 my:Value="Email must be in contoso.com domain"/>
-  </my:Properties>
-</my:Control>
-```
 
 ## Debugging Expressions
 
@@ -335,19 +243,8 @@ When working with multi-value attributes:
 
 | Issue | Symptom | Solution |
 |-------|---------|----------|
-| Syntax Error | Control doesn't appear | Check brackets and quotes |
-| Null Reference | Expression always false | Add null checks |
-| Type Mismatch | Unexpected results | Verify data types match |
-| Quote Escaping | XML parse error | Use `&quot;` for quotes |
-| Complex Logic | Poor performance | Simplify or split expression |
+| Syntax Error | Control doesn't appear | Check quotes |
 
-### Testing Strategy
-
-1. **Test with null values**: Ensure expressions handle missing data
-2. **Test with empty strings**: Different from null in comparisons
-3. **Test boolean values**: Use 'true'/'false' strings
-4. **Test with special characters**: Escape XML entities
-5. **Test permission scenarios**: Different user contexts
 
 ### Debug Tips
 
@@ -369,4 +266,3 @@ When working with multi-value attributes:
 - [Environment Variables](Environment-Variables) - System variables reference
 - [Data Sources and Bindings](Data-Sources---Bindings) - Understanding data bindings
 - [Dialog Configuration Language](Dialog-Configuration-Language) - Complete XML reference
-- [Advanced Patterns](Advanced-Patterns) - Complex implementation patterns
