@@ -9,7 +9,6 @@
 	* [Update](https://github.com/IdentityDirector/identitydirector/wiki/Update)
 	* [**Cloud Deployment**](https://github.com/IdentityDirector/identitydirector/wiki/Cloud-Deployment) ☁️
 	* [Changelog](https://github.com/IdentityDirector/identitydirector/wiki/Changelog)
-* [**Developer Setup**](https://github.com/IdentityDirector/identitydirector/wiki/Developer-Setup) 💻
 * [**Troubleshooting**](https://github.com/IdentityDirector/identitydirector/wiki/Troubleshooting) 🔧
 * [**Migration from MIM Portal**](https://github.com/IdentityDirector/identitydirector/wiki/Migration-From-MIM-Portal) 🔄
 
