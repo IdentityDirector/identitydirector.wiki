@@ -25,49 +25,6 @@ icacls "C:\inetpub\IdentityDirector"
 
 ## Installation Issues
 
-### Problem: Installation Fails at Schema Step
-
-**Symptoms:**
-- Installation hangs at Step 1
-- Error: "Failed to install Identity Director schema"
-- Timeout after several minutes
-
-**Diagnosis:**
-```powershell
-# Check MIM Service permissions
-Get-WmiObject Win32_Service -Filter "Name='FIMService'" | Select StartName
-
-# Verify SQL permissions
-sqlcmd -S localhost -d FIMService -Q "SELECT IS_ROLEMEMBER('db_owner')"
-```
-
-**Solutions:**
-
-1. **Insufficient SQL permissions:**
-   ```sql
-   -- Grant permissions to MIM Service account
-   USE FIMService;
-   ALTER ROLE db_owner ADD MEMBER [DOMAIN\MIMService];
-   GO
-   ```
-
-2. **MIM Service not running:**
-   ```powershell
-   Start-Service FIMService
-   Restart-Service IIS
-   ```
-
-3. **Schema already partially installed:**
-   ```sql
-   -- Check for existing Identity Director objects
-   SELECT * FROM [fim].[Objects] 
-   WHERE ObjectType = 'ma-data' 
-   AND DisplayName LIKE '%Identity Director%'
-   
-   -- Clean up if needed (BACKUP FIRST!)
-   DELETE FROM [fim].[Objects] WHERE DisplayName LIKE '%Identity Director%'
-   ```
-
 ### Problem: Workflows Not Registering
 
 **Symptoms:**
@@ -155,128 +112,6 @@ klist tickets
      </system.webServer>
    </location>
    ```
-
-### Problem: MSAL/Azure AD Login Fails
-
-**Symptoms:**
-- Redirect loop to Azure AD
-- "AADSTS50011: Reply URL mismatch"
-- Token acquisition errors
-
-**Solutions:**
-
-1. **Fix redirect URI mismatch:**
-   ```typescript
-   // Check environment.cloudprod.ts
-   msalConfig: {
-     auth: {
-       redirectUri: 'https://your-exact-domain.com'  // Must match Azure AD exactly
-     }
-   }
-   ```
-
-2. **Clear browser cache:**
-   ```javascript
-   // In browser console
-   sessionStorage.clear();
-   localStorage.clear();
-   // Clear cookies for login.microsoftonline.com
-   ```
-
-3. **Enable third-party cookies:**
-   - Chrome: Settings → Privacy → Cookies → Allow all cookies
-   - Or add exception for: `[*.]microsoftonline.com`
-
-## Performance Issues
-
-### Problem: Slow Page Load Times
-
-**Symptoms:**
-- Forms take >5 seconds to load
-- Browser becomes unresponsive
-- High memory usage
-
-**Diagnosis:**
-```typescript
-// Add to main.ts for performance profiling
-if (!environment.production) {
-  enableDebugTools(appRef);
-  window['ng'].profiler.timeChangeDetection();
-}
-```
-
-**Solutions:**
-
-1. **Enable production mode:**
-   ```typescript
-   // Ensure production build
-   ng build --configuration=production
-   
-   // Check environment file
-   export const environment = {
-     production: true  // Must be true for production
-   };
-   ```
-
-2. **Optimize change detection:**
-   ```typescript
-   // In components with large forms
-   @Component({
-     changeDetection: ChangeDetectionStrategy.OnPush
-   })
-   ```
-
-3. **Implement pagination:**
-   ```xml
-   <!-- In DialogConfiguration XML -->
-   <my:Control my:TypeName="UocListView">
-     <my:Properties>
-       <my:Property my:Name="PageSize" my:Value="50"/>
-       <my:Property my:Name="EnablePaging" my:Value="true"/>
-     </my:Properties>
-   </my:Control>
-   ```
-
-### Problem: API Calls Timeout
-
-**Symptoms:**
-- "Request timeout" errors
-- Operations incomplete
-- Loading spinners never stop
-
-**Solutions:**
-
-1. **Increase timeout settings:**
-   ```xml
-   <!-- web.config -->
-   <system.web>
-     <httpRuntime executionTimeout="300" maxRequestLength="51200" />
-   </system.web>
-   ```
-
-2. **Optimize database queries:**
-   ```sql
-   -- Add indexes for common queries
-   CREATE INDEX IX_Person_AccountName 
-   ON [fim].[Objects] (AccountName) 
-   WHERE ObjectType = 'Person';
-   ```
-
-3. **Implement caching:**
-   ```typescript
-   // In cache.service.ts
-   private cache = new Map<string, Observable<any>>();
-   
-   getData(key: string): Observable<any> {
-     if (!this.cache.has(key)) {
-       this.cache.set(key, this.http.get(url).pipe(
-         shareReplay(1)
-       ));
-     }
-     return this.cache.get(key);
-   }
-   ```
-
 ## Form and Control Issues
 
 ### Problem: Controls Not Displaying
@@ -286,12 +121,6 @@ if (!environment.production) {
 - "Unknown control type" errors
 - Controls visible but not interactive
 
-**Diagnosis:**
-```javascript
-// Browser console
-console.log(window['app'].viewConfig);
-// Check for null/undefined control configurations
-```
 
 **Solutions:**
 
@@ -340,8 +169,6 @@ console.log(window['app'].viewConfig);
    ```xml
    <my:Property my:Name="RegularExpressionErrorMessage" 
                 my:Value="Only letters allowed"/>
-   <my:Property my:Name="RequiredErrorMessage" 
-                my:Value="This field is required"/>
    ```
 
 ### Problem: Identity Picker Not Finding Users
@@ -367,196 +194,19 @@ console.log(window['app'].viewConfig);
    </my:Control>
    ```
 
-2. **Check search permissions:**
-   ```sql
-   -- Verify user has read permissions
-   SELECT * FROM [fim].[UserPermissions]
-   WHERE PrincipalID = 'user-guid'
-   AND ObjectType = 'Person'
-   ```
-
-## Browser-Specific Issues
-
-### Problem: Works in Chrome but Not Edge
-
-**Diagnosis:**
-```javascript
-// Check browser version
-console.log(navigator.userAgent);
-```
-
-**Solutions:**
-
-1. **Clear Edge cache:**
-   - Settings → Privacy → Clear browsing data
-   - Select: Cached images and files
-
-2. **Disable Edge IE mode:**
-   - edge://settings/defaultBrowser
-   - Remove site from IE mode list
-
-3. **Enable JavaScript:**
-   - edge://settings/content/javascript
-   - Ensure site is not blocked
-
-### Problem: Console Errors
-
-**Common errors and solutions:**
-
-| Error | Solution |
-|-------|----------|
-| `Cannot read property 'X' of undefined` | Check data bindings and null checks |
-| `ExpressionChangedAfterItHasBeenCheckedError` | Move logic to ngAfterViewInit |
-| `NetworkError: 404 Not Found` | Verify API endpoint URLs |
-| `CORS blocked` | Configure CORS in IIS |
-| `Maximum call stack exceeded` | Check for circular references |
-
-## Database Issues
-
-### Problem: Database Connection Fails
-
-**Symptoms:**
-- "Cannot connect to database" errors
-- Service won't start
-- Installation fails
-
-**Solutions:**
-
-1. **Verify connection string:**
-   ```xml
-   <!-- web.config -->
-   <connectionStrings>
-     <add name="FIMService" 
-          connectionString="Data Source=SERVER;Initial Catalog=FIMService;Integrated Security=SSPI"
-          providerName="System.Data.SqlClient" />
-   </connectionStrings>
-   ```
-
-2. **Test connectivity:**
-   ```powershell
-   # Test SQL connection
-   $conn = New-Object System.Data.SqlClient.SqlConnection
-   $conn.ConnectionString = "Data Source=SERVER;Initial Catalog=FIMService;Integrated Security=SSPI"
-   $conn.Open()
-   $conn.State  # Should show "Open"
-   $conn.Close()
-   ```
-
-## Logging and Diagnostics
-
-### Enable Detailed Logging
-
-1. **Frontend logging:**
-   ```typescript
-   // In environment.ts
-   export const environment = {
-     logLevel: 'debug',
-     enableConsoleLogging: true
-   };
-   ```
-
-2. **Backend logging:**
-   ```xml
-   <!-- web.config -->
-   <system.diagnostics>
-     <trace autoflush="true">
-       <listeners>
-         <add name="textWriterTraceListener" 
-              type="System.Diagnostics.TextWriterTraceListener" 
-              initializeData="C:\Logs\IdentityDirector.log" />
-       </listeners>
-     </trace>
-   </system.diagnostics>
-   ```
-
-3. **IIS Failed Request Tracing:**
-   ```powershell
-   # Enable tracing
-   Enable-WebRequestTracing -Name "IdentityDirector" `
-     -StatusCodes "400-999" `
-     -Path "C:\inetpub\logs\FailedReqLogFiles"
-   ```
-
-### Useful Diagnostic Commands
-
-```powershell
-# Check application pool recycling
-Get-EventLog -LogName System -Source WAS | Where {$_.EventID -eq 5074}
-
-# View IIS logs
-Get-Content "C:\inetpub\logs\LogFiles\W3SVC1\*.log" -Tail 50
-
-# Check memory usage
-Get-Process w3wp | Select ProcessName, @{n='Memory(MB)';e={$_.WorkingSet/1MB}}
-
-# Test API endpoint
-Invoke-RestMethod -Uri "https://localhost/api/schema/Person" -UseDefaultCredentials
-```
-
-## Getting Support
-
-### Information to Collect
-
-When requesting support, provide:
-
-1. **Version information:**
-   ```powershell
-   # Get version
-   (Get-Content "C:\inetpub\IdentityDirector\version.json" | ConvertFrom-Json).version
-   ```
-
-2. **Error details:**
-   - Exact error message
-   - Browser console output (F12)
-   - Network tab HAR file
-   - Event Viewer entries
-
-3. **Configuration:**
-   - Environment (cloud/on-premise)
-   - Browser and version
-   - Number of users affected
-
-4. **Reproduction steps:**
-   - Detailed steps to reproduce
-   - Test data (sanitized)
-   - Expected vs actual behavior
-
-### Support Channels
-
-- **GitHub Issues**: [Report bugs](https://github.com/IdentityDirector/identitydirector/issues)
-- **Documentation**: [Wiki](https://github.com/IdentityDirector/identitydirector/wiki)
-- **Community Forum**: [Discussions](https://github.com/IdentityDirector/identitydirector/discussions)
-- **Commercial Support**: [Identity Director Support](https://www.identitydirector.com/support)
-
 ## Quick Fixes Reference
 
 | Symptom | Quick Fix |
 |---------|-----------|
 | Blank page | Clear browser cache, check console |
 | 401 error | Restart app pool, check SPNs |
-| Slow forms | Reduce control count, enable paging |
 | Missing data | Check permissions, verify bindings |
 | Can't save | Check Required fields, validation |
-| Search fails | Increase timeout, check indexes |
 | Workflow errors | Restart FIM Service, check GAC |
-| Memory issues | Recycle app pool, increase RAM |
 
 ## Prevention Tips
 
-1. **Regular maintenance:**
-   - Schedule app pool recycling
+1. **Regular db maintenance:**
    - Monitor disk space
    - Update statistics on database
    - Clear old logs
-
-2. **Performance monitoring:**
-   - Set up Application Insights
-   - Monitor response times
-   - Track error rates
-   - Watch memory usage
-
-3. **Testing procedures:**
-   - Test after updates
-   - Validate configurations
-   - Check different browsers
-   - Load test before production
