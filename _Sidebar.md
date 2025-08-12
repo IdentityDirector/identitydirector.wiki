@@ -67,7 +67,6 @@
 	* [UocOutboundScopeFilterControl](https://github.com/IdentityDirector/identitydirector/wiki/UocOutboundScopeFilterControl)
 
 ## 🏗️ Architecture & Advanced
-* [**Frontend Architecture**](https://github.com/IdentityDirector/identitydirector/wiki/Frontend-Architecture) 🏛️
 * [**Advanced Patterns**](https://github.com/IdentityDirector/identitydirector/wiki/Advanced-Patterns) 🎯
 * [User Interface Configuration](https://github.com/IdentityDirector/identitydirector/wiki/UI-Configuration-Object)
 	* [View Types](https://github.com/IdentityDirector/identitydirector/wiki/View-Types)
@@ -85,7 +84,6 @@
 	* [Migration from MIM Portal](https://github.com/IdentityDirector/identitydirector/wiki/Migration-From-MIM-Portal)
 	* [RCDC Compatibility](https://github.com/IdentityDirector/identitydirector/wiki/Migration-From-MIM-Portal#rcdc-to-dialog-configuration-mapping)
 * **Development**
-	* [Frontend Architecture](https://github.com/IdentityDirector/identitydirector/wiki/Frontend-Architecture)
 	* [Advanced Patterns](https://github.com/IdentityDirector/identitydirector/wiki/Advanced-Patterns)
 	* [Performance Optimization](https://github.com/IdentityDirector/identitydirector/wiki/Frontend-Architecture#performance-optimizations)
 
