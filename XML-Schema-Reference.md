@@ -317,28 +317,6 @@ Individual option for selection controls.
 3. **Reference Navigation**: Parent attribute must be reference type
 4. **Validation Properties**: RegularExpression requires RegularExpressionErrorMessage
 
-## Version Compatibility
-
-| Feature | Version | Notes |
-|---------|---------|-------|
-| Core XML Structure | 1.0+ | Base compatibility |
-| Expression Engine | 1.0+ | Basic expressions |
-| MUSTAPPLY Expression | 1.2+ | Null-safe concatenation |
-| Filter Expressions | 1.1+ | Dynamic filters |
-| Schema Objects | 1.3+ | Schema references |
-| Multi-level References | 1.2+ | Path/Path navigation |
-| Localization Binding | 1.4+ | Multi-language support |
-
-## XML Character Escaping
-
-| Character | Escape Sequence | Usage |
-|-----------|----------------|-------|
-| < | `&lt;` | Less than comparisons |
-| > | `&gt;` | Greater than comparisons |
-| & | `&amp;` | Logical AND in XML |
-| " | `&quot;` | Quotes in attributes |
-| ' | `&apos;` | Apostrophes in attributes |
-
 ## Complete Example
 
 ```xml
@@ -425,13 +403,9 @@ Individual option for selection controls.
 3. **Check permission bindings** with different user roles
 4. **Verify required fields** have appropriate validation
 5. **Test with null values** for all bindings
-6. **Escape special characters** properly
 7. **Use schema bindings** for consistency
-8. **Document custom properties** for maintenance
 
 ## Next Steps
 
 - [Control Properties Matrix](Control-Properties-Matrix) - Detailed property reference
 - [Dialog Configuration Language](Dialog-Configuration-Language) - Configuration overview
-- [Advanced Patterns](Advanced-Patterns) - Complex implementations
-- [Frontend Architecture](Frontend-Architecture) - Technical deep dive
