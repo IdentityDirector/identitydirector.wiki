@@ -5,11 +5,9 @@
 -   Windows Server 2019
 -   Windows Server 2022
 -   Windows Server 2025
--   Azure App Service (for cloud deployments)
 
 ### Database
 -   SQL Server 2016, 2017, 2019, 2022 (As supported by MIM Service)
--   Azure SQL Database (for cloud deployments)
 -   Reference: [MIM Supported Platforms](https://docs.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms)
 
 ### Core Requirements
@@ -44,11 +42,6 @@
 -   SQL Native Client (required for MIM Service)
 -   Visual C++ Redistributable 2015-2022
 
-### Frontend Build Requirements (for development/customization)
--   Node.js 16.x or 18.x LTS
--   npm 8.x or higher
--   Angular CLI 14.2.x (`npm install -g @angular/cli@14.2`)
-
 ### IIS Configuration
 -   **IIS 10.0 or higher** (required)
     -   Application Development
@@ -71,7 +64,7 @@
         -   Static Content
         -   HTTP Redirection
 -   **MIM Service** (MIM 2016 SP2 - 4.6.34.0 or higher)
-    -   Must be installed with MIM Admin Service Account
+    -   Must be installed with MIM Admin Account
     -   Ensure MIM Service is running and accessible
 
 ### Service Account Requirements
@@ -80,15 +73,7 @@
 -   **Identity Director Service Account** (for Kerberos authentication)
     -   Domain account with appropriate permissions
     -   Can reuse existing SharePoint Pool Service account if migrating from MIM Portal
-    -   Must have "Log on as a service" right
-    -   Must have read access to MIM Service database
 
-#### Cloud Deployment
--   **Azure AD App Registration** (for MSAL authentication)
-    -   Application (client) ID
-    -   Directory (tenant) ID
-    -   Client secret or certificate
-    -   Redirect URIs configured
 ### Kerberos Configuration (On-Premise Only)
     
 **Service Principal Names (SPNs)**
@@ -131,11 +116,6 @@ setspn -s FIMService/<ServerNetBIOSName> <Domain>\<MIMServiceAccount>
      - **Identity**: Click [...] → Custom account → Enter service account:
        - Priority order: Identity Director Service Account > SharePoint Pool Account > MIM Service Account
        - Format: `DOMAIN\ServiceAccount`
-     - **Load User Profile**: `True`
-   - **Recycling**
-     - **Regular Time Interval**: `0` (disable recycling)
-   - **Rapid-Fail Protection**
-     - **Enabled**: `False` (for initial setup, enable after testing)
 
 ### 1.3 Create Website
 1. Right-click **Sites** → **Add Website**
@@ -143,7 +123,6 @@ setspn -s FIMService/<ServerNetBIOSName> <Domain>\<MIMServiceAccount>
    - **Application pool**: Select `IdentityDirector` (created above)
    - **Physical path**: `C:\inetpub\IdentityDirector`
      - Create this directory if it doesn't exist
-     - Grant service account Full Control permissions
    - **Binding**:
      - **Type**: `https`
      - **IP address**: `All Unassigned` or specific IP
@@ -197,27 +176,12 @@ setspn -s FIMService/<ServerNetBIOSName> <Domain>\<MIMServiceAccount>
 
 ### 2.2 Backup (Critical!)
 ⚠️ **Always create backups before installation**
-1. **Database Backup**:
-   ```sql
-   BACKUP DATABASE [FIMService] 
-   TO DISK = 'C:\Backup\FIMService_BeforeIDInstall.bak' 
-   WITH FORMAT, INIT, NAME = 'FIMService Pre-Identity Director Install'
-   ```
-2. **IIS Configuration Backup**:
-   ```cmd
-   %windir%\system32\inetsrv\appcmd.exe add backup "PreIdentityDirector"
-   ```
 
 ### 2.3 Deploy Application Files
 1. Navigate to the extracted Identity Director folder
 2. Copy all contents from the `Identity Director` folder to `C:\inetpub\IdentityDirector`
    - If updating, you can overwrite existing files
    - Ensure the service account has Full Control permissions on this directory
-3. Verify the following key files exist:
-   - `web.config` - Main configuration file
-   - `index.html` - Angular application entry point
-   - `api/` folder - Backend API files
-   - `assets/` folder - Static resources
 
 ## Step 3: Install Identity Director Workflows
 
@@ -264,12 +228,11 @@ If the PowerShell script fails, manually register each assembly:
 ### 3.4 Restart Services
 1. **Restart the MIM Service on ALL servers**:
    ```powershell
-   Restart-Service FIMService -Force
-   Get-Service FIMService | Format-Table Name, Status, StartType
+   Restart-Service FIMService
    ```
 2. **Restart IIS** (on Identity Director web server):
    ```cmd
-   iisreset /noforce
+   iisreset
    ```
 3. **Recommended**: Restart all MIM Service servers to ensure workflows are properly loaded
 
@@ -288,10 +251,7 @@ When accessing Identity Director for the first time, you'll see the installation
    - Click the **Install** button to deploy Identity Director schema extensions
    - This process:
      - Creates required object types and attributes
-     - Configures default ViewConfigurations
-     - Sets up navigation and UI configurations
    - **Duration**: Approximately 2-5 minutes
-   - **Progress**: You'll see a progress indicator during installation
 
 2. **Step 2: Service Restart (Critical)**
    
@@ -300,20 +260,33 @@ When accessing Identity Director for the first time, you'll see the installation
    a. **Restart MIM Service on ALL servers**:
    ```powershell
    # Run on EACH MIM Service server
-   Restart-Service FIMService -Force
-   
-   # Verify service is running
-   Get-Service FIMService | Select-Object Name, Status, StartType
+   Restart-Service FIMService
    ```
    
    b. **Restart IIS on web server**:
    ```cmd
-   iisreset /restart /timeout:60
+   iisreset
    ```
    
-   c. **Wait 2-3 minutes** for services to fully initialize
+   c. **Wait** for services to fully initialize
 
-3. **Step 3: Verify Installation**
+3.**Step 3: Policy Installation**
+   - Click the **Install** button to deploy Identity Director policy extensions
+   - This process:
+     - Configures default ViewConfigurations
+     - Sets up navigation and UI configurations
+   - **Duration**: Approximately 2-5 minutes
+
+4.**Step 4: Language Support**
+   - Click **Install** to configure localization
+   - Default: English (en-US) is always installed
+   - **For additional languages**:
+     - Ensure MIM Service Language Packs are installed first
+     - Select only the languages you need
+     - Each language adds overhead to the system
+   - **Duration**: 10-30 seconds per language
+
+5. **Step 5: Verify Installation**
    - Refresh your browser (F5 or Ctrl+F5 for hard refresh)
    - You should now see the Identity Director main interface
    - The installation wizard should no longer appear
@@ -324,48 +297,18 @@ When accessing Identity Director for the first time, you'll see the installation
 3. **Verify Permissions**: Ensure you can view and edit resources
 4. **Check Workflows**: Navigate to Administration → Workflows to verify they're loaded
 
-## Step 5: Complete Configuration
-
-### 5.1 Install Security Policies
-1. After service restart, return to the installation wizard
-2. **Step 2: Security Policies**
-   - Click **Install** to deploy default security policies
-   - This configures:
-     - Management Policy Rules (MPRs)
-     - Sets and Groups for access control
-     - Request and approval workflows
-   - **Duration**: 2-3 minutes
-
-### 5.2 Configure Localization
-1. **Step 3: Language Support**
-   - Click **Install** to configure localization
-   - Default: English (en-US) is always installed
-   - **For additional languages**:
-     - Ensure MIM Service Language Packs are installed first
-     - Select only the languages you need
-     - Each language adds overhead to the system
-   - **Duration**: 10-30 seconds per language
-
-### 5.3 Final Configuration
-1. After all installation steps complete, click **Finish**
-2. The system will redirect to the main Identity Director interface
-3. You should see the dashboard or home page
-
 ## Troubleshooting Common Installation Issues
 
 | Issue | Solution |
 |-------|----------|
 | **"Access Denied" during installation** | Ensure logged-in user has MIM Administrator privileges |
-| **Schema installation fails** | Check MIM Service is running and accessible; verify SQL permissions |
+| **Schema installation fails** | Check MIM Service is running and accessible |
 | **Workflows not appearing** | Restart all MIM Service instances; check GAC registration |
 | **Kerberos authentication fails** | Verify SPNs are correct; check delegation settings |
 | **Page shows "Not Supported"** | Using Internet Explorer; switch to Chrome/Edge/Firefox |
-| **Installation wizard reappears** | Services not restarted properly; perform iisreset and restart FIMService |
 
 ## Next Steps
 
-- [Update Guide](Update) - For upgrading existing installations
-- [Cloud Deployment](Cloud-Deployment) - For Azure deployment
 - [Configuration Guide](UI-Configuration-Object) - Customize the interface
 - [Quick Start Guide](Quick-Start-Guide) - Create your first form
 
@@ -405,28 +348,11 @@ Since Identity Director only supports HTTPS, you can create a redirect site to a
    - **Binding**: HTTP, Port 80, same hostname as Identity Director
    - **Application pool**: Use the automatically created pool
 
-2. **Configure HTTP to HTTPS Redirect**:
-   - Select the redirect site in IIS Manager
-   - Double-click **URL Rewrite** (install module if needed)
-   - Add rule: **Blank rule**
-   - **Name**: `Redirect to HTTPS`
-   - **Pattern**: `(.*)`
-   - **Action type**: `Redirect`
-   - **Redirect URL**: `https://{HTTP_HOST}/{R:1}`
-   - **Redirect type**: `Permanent (301)`
-
-3. **Alternative: Simple Redirect**:
-   - Select the redirect site
-   - Double-click **HTTP Redirect**
-   - Check **Redirect requests to this destination**
-   - Enter: `https://YourServerFQDN`
-   - Check **Only redirect requests to content in this directory**
-   - **Status code**: `Permanent (301)`
-
-This ensures users accessing http://YourServer are automatically redirected to https://YourServer.
-
-4. **Deploy Redirect Files** (if using the redirect package):
+2. **Deploy Redirect Files** (if using the redirect package):
    - Extract the redirect package contents to `C:\inetpub\Redirect`
    - Edit `index.html` in the redirect folder
    - Replace `IDPORTALDNS` with your Identity Director server's FQDN
    - Save and test the redirect
+
+
+This ensures users accessing http://YourServer are automatically redirected to https://YourServer.
