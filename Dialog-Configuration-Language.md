@@ -91,32 +91,7 @@ The binding system connects UI controls to backend data using the syntax:
 ## Expressions
 
 Complex logic can be embedded using expressions:
-
-### Expression Syntax
-```xml
-<my:Property my:Name="Visible" my:Value="%EXP_[expression]_END%"/>
-```
-
-### Expression Types
-
-1. **Comparison Expressions**
-   ```xml
-   <!-- Show control only if Status equals 'Active' -->
-   <my:Control my:Visible="%EXP_{Binding Source=object, Path=Status} = 'Active'_END%"/>
-   ```
-
-2. **Boolean Logic**
-   ```xml
-   <!-- Show if user is member of HR group OR is a manager -->
-   <my:Control my:Visible="%EXP_{Binding Source=user, Path=Department} = 'HR' || 
-                           {Binding Source=object, Path=IsManager} = true_END%"/>
-   ```
-
-3. **Null Checks**
-   ```xml
-   <!-- Enable only if Manager is assigned -->
-   <my:Control my:Enabled="%EXP_{Binding Source=object, Path=Manager} != null_END%"/>
-   ```
+- [Expressions](Expressions) - Advanced expression syntax
 
 ## Environment Variables
 
@@ -183,9 +158,8 @@ One control's value can affect another:
             my:Name="State"
             my:Visible="%EXP_{Binding Source=object, Path=Country} != null_END%">
   <my:Properties>
-    <!-- Filter states based on selected country -->
     <my:Property my:Name="ItemSource" 
-                 my:Value="%FILTER_{Binding Source=object, Path=Country}_END%"/>
+                 my:Value="{Binding Source=custom, Path=State}_END%"/>
   </my:Properties>
 </my:Control>
 ```
@@ -248,42 +222,13 @@ Permission levels:
 - **Add**: Add values (multi-value)
 - **Remove**: Remove values (multi-value)
 
-## Advanced Features
-
-### Filter Expressions
-Generate dynamic XPath filters:
-
-```xml
-<my:Property my:Name="Filter" 
-             my:Value="%FILTER_{Binding Source=object, Path=Department}_END%"/>
-```
-
-### Schema Object Lists
-Populate controls with schema information:
-
-```xml
-<my:Property my:Name="ItemSource" 
-             my:Value="%SCHEMAOBJECTS_{Binding Source=schema, Path=ObjectTypes}_END%"/>
-```
-
-### Custom Default Values
-Set intelligent defaults:
-
-```xml
-<!-- Generate unique account name -->
-<my:Property my:Name="DefaultValue" 
-             my:Value="%EXP_{Binding Source=object, Path=FirstName}.substring(0,1) + 
-                      {Binding Source=object, Path=LastName}_END%"/>
-```
 
 ## Best Practices
 
 1. **Use Schema Bindings** for captions and descriptions to maintain consistency
 2. **Always Set RightsLevel** to respect MIM permissions
 3. **Implement Validation** at the control level for better user experience
-4. **Use Conditional Logic Sparingly** to maintain form performance
 5. **Test with Different Permission Sets** to ensure proper access control
-6. **Leverage Environment Variables** for dynamic defaults
 7. **Group Related Controls** in logical groupings for better organization
 
 ## Next Steps
