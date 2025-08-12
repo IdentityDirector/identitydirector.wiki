@@ -22,7 +22,7 @@ This comprehensive guide covers all deployment scenarios for Identity Director, 
 
 ### Database
 - SQL Server 2016, 2017, 2019, 2022 ([MIM Support Matrix](https://docs.microsoft.com/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms))
-- Azure SQL Database (for cloud deployments)
+- Azure Cosmos DB (for cloud deployments)
 
 ### Core Requirements
 - Microsoft Identity Manager (MIM) 2016 SP2 - 4.6.34.0 or higher
