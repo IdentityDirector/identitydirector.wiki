@@ -16,7 +16,7 @@ Built with Angular 20 and TypeScript, Identity Director provides a powerful, res
 * Role-based access control
 
 # Technology Stack
-* **Frontend**: Angular 14.2, TypeScript 4.8, RxJS 7.8
+* **Frontend**: Angular 20, TypeScript 4.8, RxJS 7.8
 * **UI Components**: Angular Material, Bootstrap 5
 * **Authentication**: Windows Auth (on-premise), Azure AD/MSAL (cloud)
 * **Backend**: MIM Service, .NET Framework/.NET 6+
