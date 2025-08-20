@@ -1,7 +1,7 @@
 # Identity Director
 Identity Director is a modern web-based User Interface (UI) for Microsoft Identity Manager (MIM) 2016 and later versions.
 
-Built with Angular 14.2 and TypeScript, Identity Director provides a powerful, responsive alternative to the traditional MIM Portal. It uses the same backend MIM Service and configuration, allowing seamless migration from existing deployments while offering enhanced user experience and modern capabilities.
+Built with Angular 20 and TypeScript, Identity Director provides a powerful, responsive alternative to the traditional MIM Portal. It uses the same backend MIM Service and configuration, allowing seamless migration from existing deployments while offering enhanced user experience and modern capabilities.
 
 # Features
 * All features of the standard MIM Portal - fully compatible
