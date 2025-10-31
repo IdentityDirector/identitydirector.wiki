@@ -65,7 +65,7 @@ The UocListView offers:
 |----------|------|----------|---------|-------------|
 | **ActionBarResources** | String | No | - | Comma-separated list of action keywords, ActionBarResources with matching usage keywords will be displayed |
 | **ListViewAddTitle** | String | No | - | Title for manage dialog (left part - add section) |
-| **UsageKeywords** | String | No | - | Searchscopes with this keywords can be used to show available objects in the manage dialog. This takes priority over the Filter option.  |
+| **UsageKeywords** | String | No | - | Searchscopes with this keywords can be used to show available objects in the manage dialog. This takes priority over the Filter option. (, seperated) |
 | **Filter** | String | No | - | Filter for available objects in the manage dialog. Only used if UsageKeywords is not set. |
 
 ## Usage Examples
