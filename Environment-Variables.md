@@ -6,12 +6,12 @@ Environment variables provide dynamic values that are resolved at runtime in Ide
 
 ### Core Variables
 
-| Variable | Description | Example Usage | Return Type |
-|----------|-------------|---------------|-------------|
-| `%LoginID%` | Current user's ObjectID (GUID) | Setting default approver | String (GUID) |
-| `%LoginDomain%` | Current user's domain | Domain-specific logic | String |
-| `%Today%` | Today's date at midnight | Date comparisons | DateTime |
-| `%ObjectID%` | Current resource's ObjectID | Self-references | String (GUID) |
+| Variable | Description | Example Usage | Return Type | Description |
+|----------|-------------|---------------|-------------|-------------|
+| `%LoginID%` | Current logged in user's ObjectID (GUID) | Setting default approver | String (GUID) | |
+| `%LoginDomain%` | Current user's domain | Domain-specific logic | String | |
+| `%Today%` | Today's date at midnight | Date comparisons | DateTime | |
+| `%ObjectID%` | Current resource's ObjectID | Self-references | String (GUID) | This will resolve to %LoginID% when used outside of RCDC's, inside of RCDC's it will resolve to the target object. |
 
 ### Date Offset Variables
 
