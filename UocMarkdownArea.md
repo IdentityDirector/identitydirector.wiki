@@ -1,4 +1,4 @@
-This is a simple control to show formatted text in the UI, is read only. It utilizes the MarkDown languages. Many of the formatting features can be seen in the sample section. If you want to open links in new tab you have to add {:target=&quot;_blank&quot;}.
+This is a simple control to show formatted text in the UI, is read only. It utilizes the MarkDown languages. Many of the formatting features can be seen in the sample section. If you want to open links in new tab you have to add {:target=&quot;_blank&quot;} with ' as quot;.
 __Properties__
 
 - Only standard properties (Source)
