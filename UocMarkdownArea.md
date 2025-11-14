@@ -3,6 +3,7 @@ This is a simple control to show formatted text in the UI, is read only. It util
 __Properties__
 
 - Only standard properties (Source)
+
 __Sample Section__
 
 ```
