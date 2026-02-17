@@ -20,6 +20,7 @@
 * [**XML Schema Reference**](https://github.com/IdentityDirector/identitydirector/wiki/XML-Schema-Reference) 🔧
 
 ## 🎛️ Controls Reference
+* [**Controls**](https://github.com/IdentityDirector/identitydirector/wiki/Controls)
 * [**Control Properties Matrix**](https://github.com/IdentityDirector/identitydirector/wiki/Control-Properties-Matrix) 📊
 * **Input Controls**
 	* [UocTextBox](https://github.com/IdentityDirector/identitydirector/wiki/UocTextBox)
@@ -81,7 +82,6 @@
 	* [RCDC Compatibility](https://github.com/IdentityDirector/identitydirector/wiki/Migration-From-MIM-Portal#rcdc-to-dialog-configuration-mapping)
 * **Development**
 	* [Advanced Patterns](https://github.com/IdentityDirector/identitydirector/wiki/Advanced-Patterns)
-	* [Performance Optimization](https://github.com/IdentityDirector/identitydirector/wiki/Frontend-Architecture#performance-optimizations)
 
 ## 🔍 How-To Guides
 * [Create Your First Form](https://github.com/IdentityDirector/identitydirector/wiki/Quick-Start-Guide)

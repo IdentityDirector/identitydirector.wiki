@@ -24,8 +24,6 @@ Icons:[Icons - Material Design](https://material.io/resources/icons/?style=basel
 
 ### Action Bar Resource
 
-![](img-30-7e9a16acedbf453d9901527f4dc24faf.png)
-
 
 
 ### Resource Control Display Configuration

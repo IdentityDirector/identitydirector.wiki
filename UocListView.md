@@ -403,4 +403,3 @@ These properties are maintained for backward compatibility but should not be use
 - [Control Properties Matrix](Control-Properties-Matrix) - Complete property reference
 - [Data Sources and Bindings](Data-Sources---Bindings) - Understanding data bindings
 - [Advanced Patterns](Advanced-Patterns) - Complex ListView scenarios
-- [Performance Optimization](Frontend-Architecture#performance-optimizations) - Optimizing large lists

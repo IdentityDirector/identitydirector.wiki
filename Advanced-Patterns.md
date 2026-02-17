@@ -726,6 +726,5 @@ Show users what approvals will be required.
 
 - [XML Schema Reference](XML-Schema-Reference) - Complete element reference
 - [Control Properties Matrix](Control-Properties-Matrix) - All property details
-- [Frontend Architecture](Frontend-Architecture) - Technical implementation
 - [Dialog Configuration Language](Dialog-Configuration-Language) - Language overview
 - [Migration Guide](Migration-From-MIM-Portal) - Upgrading existing forms

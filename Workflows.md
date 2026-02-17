@@ -1,5 +1,7 @@
 # Workflows
 
+> **Note:** Identity Director supports all custom workflows in addition to the activities listed below.
+
 ### Supported Workflows
 
 MIMWAL (v2.19.0112.0)

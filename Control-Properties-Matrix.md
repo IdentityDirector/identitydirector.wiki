@@ -390,5 +390,4 @@ AbstractControl (Base)
 
 - [XML Schema Reference](XML-Schema-Reference) - Complete XML structure
 - [Advanced Patterns](Advanced-Patterns) - Complex property usage
-- [Frontend Architecture](Frontend-Architecture) - How properties are processed
 - Individual control documentation for specific details
