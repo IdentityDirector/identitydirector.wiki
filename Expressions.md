@@ -17,10 +17,6 @@ All expressions must be wrapped with the expression markers:
 |----------|-------------|---------|
 | `==` | Equals | `{Binding Source=object, Path=Status} == 'Active'` |
 | `!=` | Not equals | `{Binding Source=object, Path=Manager} != null` |
-| `<` | Less than | `{Binding Source=object, Path=Age} < 65` |
-| `>` | Greater than | `{Binding Source=object, Path=Salary} > 50000` |
-| `<=` | Less than or equal | `{Binding Source=object, Path=YearsOfService} <= 5` |
-| `>=` | Greater than or equal | `{Binding Source=object, Path=VacationDays} >= 10` |
 
 ### 2. Logical Operators
 
@@ -159,14 +155,8 @@ Environment variables can be embedded within expressions:
 <!-- Check if user is the owner -->
 %EXP_{Binding Source=object, Path=Owner} == '%LoginID%'_END%
 
-<!-- Check if date is in future -->
-%EXP_{Binding Source=object, Path=ExpirationDate} > '%Today%'_END%
-
 <!-- Use attribute value as variable -->
 %EXP_{Binding Source=object, Path=Manager} == '%Attribute_CurrentApprover%'_END%
-
-<!-- Calculate days from today -->
-%EXP_{Binding Source=object, Path=ReviewDate} < '%FromToday_30%'_END%
 ```
 
 ## Expression Context

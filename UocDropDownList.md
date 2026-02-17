@@ -24,7 +24,6 @@ For the complete list of properties available for UocDropDownList, including com
 - **ItemSource**: Dynamic options from data source
 - **ValuePath/CaptionPath**: Paths for dynamic option values and display text
 - **Options**: Static option definitions (see examples below)
-- **SortDirection**: Sort order for options
 - **EmptyValue**: Value when nothing selected
 
 💡 **Note**: Use either static `<my:Options>` elements OR dynamic `ItemSource` property, not both.
@@ -262,7 +261,6 @@ For the complete list of properties available for UocDropDownList, including com
                  my:Value="{Binding Source=schema, Path=TimeZone.LocalizedAllowedValues}"/>
     <my:Property my:Name="ValuePath" my:Value="Value"/>
     <my:Property my:Name="CaptionPath" my:Value="Caption"/>
-    <my:Property my:Name="SortDirection" my:Value="Ascending"/>
     <my:Property my:Name="DefaultValue" my:Value="UTC"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=TimeZone}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=TimeZone}"/>

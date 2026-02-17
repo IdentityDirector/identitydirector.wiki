@@ -10,8 +10,6 @@ The UocSlider offers:
 - **Step Control**: Define increment/decrement values
 - **Value Display**: Show current value with optional suffix
 - **Keyboard Support**: Arrow keys for fine control
-- **Tick Marks**: Optional markers for specific values
-- **Live Preview**: Real-time value updates
 
 ## Control Attributes
 
@@ -45,21 +43,6 @@ The UocSlider offers:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | **Postfix** | String | No | - | Text appended to value (e.g., "MB", "%") |
-| **Prefix** | String | No | - | Text prepended to value (e.g., "$") |
-| **ShowValue** | Boolean | No | true | Display current value |
-| **ShowTicks** | Boolean | No | false | Show tick marks |
-| **TickInterval** | Integer | No | - | Spacing between tick marks |
-| **ShowLabels** | Boolean | No | false | Show min/max labels |
-| **Orientation** | String | No | horizontal | Slider orientation |
-
-### Behavior Properties
-
-| Property | Type | Required | Default | Description |
-|----------|------|----------|---------|-------------|
-| **LiveUpdate** | Boolean | No | true | Update value while dragging |
-| **ShowTooltip** | Boolean | No | true | Show value tooltip on hover |
-| **ColorRanges** | String | No | - | Color coding for value ranges |
-| **SnapToTicks** | Boolean | No | false | Snap to tick positions |
 
 ## Usage Examples
 
@@ -93,8 +76,6 @@ The UocSlider offers:
     <my:Property my:Name="MaxValue" my:Value="5000"/>
     <my:Property my:Name="StepSize" my:Value="100"/>
     <my:Property my:Name="Postfix" my:Value=" MB"/>
-    <my:Property my:Name="ShowTicks" my:Value="true"/>
-    <my:Property my:Name="TickInterval" my:Value="500"/>
   </my:Properties>
 </my:Control>
 ```
@@ -112,8 +93,6 @@ The UocSlider offers:
     <my:Property my:Name="MaxValue" my:Value="100"/>
     <my:Property my:Name="StepSize" my:Value="5"/>
     <my:Property my:Name="Postfix" my:Value="%"/>
-    <my:Property my:Name="ShowLabels" my:Value="true"/>
-    <my:Property my:Name="ColorRanges" my:Value="0-33:red,34-66:yellow,67-100:green"/>
   </my:Properties>
 </my:Control>
 ```
@@ -130,10 +109,6 @@ The UocSlider offers:
     <my:Property my:Name="MinValue" my:Value="1000"/>
     <my:Property my:Name="MaxValue" my:Value="100000"/>
     <my:Property my:Name="StepSize" my:Value="1000"/>
-    <my:Property my:Name="Prefix" my:Value="$"/>
-    <my:Property my:Name="ShowTicks" my:Value="true"/>
-    <my:Property my:Name="TickInterval" my:Value="10000"/>
-    <my:Property my:Name="ShowLabels" my:Value="true"/>
   </my:Properties>
 </my:Control>
 ```
@@ -152,7 +127,6 @@ The UocSlider offers:
     <my:Property my:Name="StepSize" my:Value="15"/>
     <my:Property my:Name="Postfix" my:Value=" days"/>
     <my:Property my:Name="DefaultValue" my:Value="90"/>
-    <my:Property my:Name="ShowTooltip" my:Value="true"/>
   </my:Properties>
 </my:Control>
 ```
@@ -169,10 +143,6 @@ The UocSlider offers:
     <my:Property my:Name="MinValue" my:Value="1"/>
     <my:Property my:Name="MaxValue" my:Value="16"/>
     <my:Property my:Name="StepSize" my:Value="1"/>
-    <my:Property my:Name="ShowTicks" my:Value="true"/>
-    <my:Property my:Name="TickInterval" my:Value="2"/>
-    <my:Property my:Name="SnapToTicks" my:Value="true"/>
-    <my:Property my:Name="ShowLabels" my:Value="true"/>
   </my:Properties>
 </my:Control>
 ```
@@ -190,8 +160,6 @@ The UocSlider offers:
     <my:Property my:Name="MaxValue" my:Value="100"/>
     <my:Property my:Name="StepSize" my:Value="10"/>
     <my:Property my:Name="Postfix" my:Value="%"/>
-    <my:Property my:Name="ShowValue" my:Value="true"/>
-    <my:Property my:Name="LiveUpdate" my:Value="true"/>
   </my:Properties>
 </my:Control>
 ```
@@ -209,10 +177,6 @@ The UocSlider offers:
     <my:Property my:Name="MinValue" my:Value="0"/>
     <my:Property my:Name="MaxValue" my:Value="10000"/>
     <my:Property my:Name="StepSize" my:Value="500"/>
-    <my:Property my:Name="Prefix" my:Value="$"/>
-    <my:Property my:Name="ShowTicks" my:Value="true"/>
-    <my:Property my:Name="TickInterval" my:Value="2000"/>
-    <my:Property my:Name="ColorRanges" my:Value="0-2000:green,2001-5000:yellow,5001-10000:red"/>
   </my:Properties>
 </my:Control>
 ```
@@ -233,10 +197,6 @@ The UocSlider offers:
     <my:Property my:Name="MaxValue" my:Value="1000"/>
     <my:Property my:Name="StepSize" my:Value="10"/>
     <my:Property my:Name="Postfix" my:Value=" GB"/>
-    <my:Property my:Name="ShowTicks" my:Value="true"/>
-    <my:Property my:Name="TickInterval" my:Value="100"/>
-    <my:Property my:Name="ShowLabels" my:Value="true"/>
-    <my:Property my:Name="ColorRanges" my:Value="10-100:green,101-500:yellow,501-1000:orange"/>
   </my:Properties>
 </my:Control>
 ```
@@ -256,8 +216,6 @@ The UocSlider offers:
     <my:Property my:Name="StepSize" my:Value="5"/>
     <my:Property my:Name="Postfix" my:Value=" minutes"/>
     <my:Property my:Name="DefaultValue" my:Value="30"/>
-    <my:Property my:Name="ShowTicks" my:Value="true"/>
-    <my:Property my:Name="TickInterval" my:Value="15"/>
   </my:Properties>
 </my:Control>
 ```
@@ -275,11 +233,6 @@ The UocSlider offers:
     <my:Property my:Name="MinValue" my:Value="1"/>
     <my:Property my:Name="MaxValue" my:Value="5"/>
     <my:Property my:Name="StepSize" my:Value="1"/>
-    <my:Property my:Name="ShowTicks" my:Value="true"/>
-    <my:Property my:Name="SnapToTicks" my:Value="true"/>
-    <my:Property my:Name="ShowLabels" my:Value="true"/>
-    <!-- Custom labels via expression -->
-    <my:Property my:Name="ShowTooltip" my:Value="true"/>
   </my:Properties>
 </my:Control>
 ```
@@ -316,23 +269,10 @@ The UocSlider offers:
 <my:Property my:Name="StepSize" my:Value="10"/>
 ```
 
-### Issue: Postfix/Prefix Not Showing
-
-**Cause**: ShowValue property set to false.
-
-**Solution**: Enable value display:
-```xml
-<my:Property my:Name="ShowValue" my:Value="true"/>
-<my:Property my:Name="Postfix" my:Value=" MB"/>
-```
-
 ## Performance Tips
 
-1. **Limit Tick Marks** for large ranges
-2. **Use StepSize** appropriately for range
-3. **Disable LiveUpdate** for heavy operations
-4. **Cache Color Ranges** calculations
-5. **Optimize Expressions** in tooltips
+1. **Use StepSize** appropriately for range
+2. **Optimize Expressions** in bindings
 
 ## Accessibility
 
@@ -358,10 +298,8 @@ The UocSlider offers:
 
 1. **Choose Appropriate Ranges** - Not too wide, not too narrow
 2. **Use Meaningful Steps** - Match user expectations
-3. **Provide Visual Feedback** - Ticks, labels, colors
-4. **Include Units** - Use prefix/postfix for clarity
-5. **Set Sensible Defaults** - Common or safe values
-6. **Consider Touch** - Ensure handle is large enough
+3. **Include Units** - Use Postfix for clarity
+4. **Set Sensible Defaults** - Common or safe values
 
 ## Related Controls
 

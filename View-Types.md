@@ -92,7 +92,7 @@ Links to the specified object
 
 - Object
 ```
-/get({ObjectID}
+/get/{ObjectID}
 ```
 
 ### Timeline Site
@@ -163,17 +163,4 @@ Displays the specified approval wizard, approves/rejects all of the selected obj
 - Wizard (RCDC)
 ```
 /approvalbatch/{​​​​​​URLID}​​​​​​/{​​​​​​​​​​​​​ObjectID}​​​​​​​​​​​​​
-```
-
-
-### Tree (postponed until further notice)
-
-Displays the tree starting from the specified TreeBox
-
-- URL ID
-    - Used in the URL
-
-- Treebox
-```
-/tree/{​​​URLID}​​​/{​​​ObjectIDOfStartObject}​​​
 ```

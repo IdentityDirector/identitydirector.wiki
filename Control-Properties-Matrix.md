@@ -44,8 +44,6 @@ Control-specific functional properties.
 | **Rows** | Integer | 🔴 Display | 1 | No | Number of rows (>1 for textarea) |
 | **UniquenessValidationXPath** | String | 🟡 Validation | - | No | XPath for uniqueness check |
 | **UniquenessErrorMessage** | String | 🟡 Validation | - | No** | Error for non-unique value |
-| **Columns** | Integer | 🔴 Display | 20 | No | Width in characters (deprecated) |
-| **Wrap** | Boolean | 🔴 Display | true | No | Word wrap (deprecated) |
 
 *Either Text OR Source/Target required
 **Required if validation property is set
@@ -58,7 +56,7 @@ Control-specific functional properties.
 | **Target** | Binding | 🟢 Data | - | Yes | Integer attribute binding |
 | **MinValue** | Integer | 🟡 Validation | - | No | Minimum allowed value |
 | **MaxValue** | Integer | 🟡 Validation | - | No | Maximum allowed value |
-| **Increment** | Integer | 🟣 Behavior | 1 | No | Step increment value |
+| **Postfix** | String | 🔴 Display | - | No | Text appended after value (e.g., "GB") |
 
 ### UocCheckBox
 
@@ -90,7 +88,6 @@ Control-specific functional properties.
 | **CaptionPath** | String | 🔴 Display | - | No** | Path to option caption |
 | **SelectedValue** | String/Binding | 🟢 Data | - | No | Default selection |
 | **EmptyValue** | String | 🟣 Behavior | - | No | Value for empty selection |
-| **SortDirection** | String | 🟣 Behavior | - | No | "Ascending" or "Descending" |
 
 *Required if not using static Options
 **Required if using ItemSource
@@ -162,15 +159,19 @@ Control-specific functional properties.
 | **Target** | Binding | 🟢 Data | - | Yes | Numeric binding |
 | **MinValue** | Integer | 🟡 Validation | 0 | No | Minimum value |
 | **MaxValue** | Integer | 🟡 Validation | 100 | No | Maximum value |
-| **Step** | Integer | 🟣 Behavior | 1 | No | Step increment |
-| **ShowValue** | Boolean | 🔴 Display | true | No | Display current value |
+| **StepSize** | Integer | 🟣 Behavior | 1 | No | Step increment |
+| **Postfix** | String | 🔴 Display | - | No | Text appended to value (e.g., "MB", "%") |
 
 ### UocLabel
 
 | Property | Type | Category | Default | Required | Description |
 |----------|------|----------|---------|----------|-------------|
-| **Text** | String/Binding | 🔴 Display | - | Yes | Display text |
-| **For** | String | 🟣 Behavior | - | No | Associated control ID |
+| **Text** | String/Binding | 🔴 Display | - | No* | Display text |
+| **Source** | Binding | 🟢 Data | - | No* | Data source for display value |
+| **TextStyleBold** | Boolean | 🔴 Display | false | No | Display text in bold |
+| **TextStyleItalic** | Boolean | 🔴 Display | false | No | Display text in italic |
+
+*Use either Text OR Source
 
 ### UocCaptionControl
 
@@ -316,8 +317,8 @@ AbstractControl (Base)
 |---------------|---------------------------|-------|
 | my:Control/@my:AutoPostback | - | Not needed, auto-handled |
 | my:Control/@my:PromptedValue | DefaultValue | Simplified syntax |
-| UocTextBox/@my:Columns | Columns | Deprecated, use CSS |
-| UocTextBox/@my:Wrap | Wrap | Deprecated, auto-handled |
+| UocTextBox/@my:Columns | - | Removed |
+| UocTextBox/@my:Wrap | - | Removed |
 | UocListView/@my:IsMultiSelect | EnableSelection + SingleSelection | Split into two properties |
 | UocIdentityPicker/@my:Hint | my:Hint (control attribute) | Moved to control level |
 

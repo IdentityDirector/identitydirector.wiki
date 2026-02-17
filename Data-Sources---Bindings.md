@@ -22,6 +22,7 @@ All bindings in Identity Director are **automatically two-way** (read and write)
 | **user** | Current logged-in user | `DisplayName`, `ObjectID` | Default values, context |
 | **localization** | Localized values | `[AttributeName]` | Multi-language attributes |
 | **syncruledatasource** | MV data (sync rules) | Any metaverse attribute | Sync rule configurations |
+| **schemaLocConfig** | Locale configuration for language selection | `SupportedLanguageCode` | Language selector dropdowns |
 
 ## Detailed Source Documentation
 

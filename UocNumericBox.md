@@ -7,11 +7,8 @@ The numeric box control provides specialized input for integer and decimal value
 The UocNumericBox offers:
 - **Type Safety**: Enforces numeric-only input
 - **Range Validation**: Min/max value constraints
-- **Format Support**: Integer, decimal, percentage, currency
-- **Increment Controls**: Spinner buttons for value adjustment
 - **Keyboard Support**: Arrow keys for increment/decrement
-- **Localization**: Number format based on user locale
-- **Calculation Support**: Basic arithmetic expressions
+- **Unit Display**: Optional postfix text (e.g., "GB", "%")
 
 ## Control Attributes
 
@@ -47,22 +44,12 @@ The UocNumericBox offers:
 |----------|------|----------|---------|-------------|
 | **MinValue** | Number | No | - | Minimum allowed value |
 | **MaxValue** | Number | No | - | Maximum allowed value |
-| **Step** | Number | No | 1 | Increment/decrement step size |
-| **DecimalPlaces** | Integer | No | 0 | Number of decimal places |
-| **AllowNegative** | Boolean | No | true | Allow negative numbers |
-| **AllowZero** | Boolean | No | true | Allow zero value |
-| **ValidationErrorMessage** | String | No | - | Custom validation message |
 
 ### Display Properties
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| **NumberFormat** | String | No | Number | Format type: "Number", "Decimal", "Percentage", "Currency" |
-| **ThousandsSeparator** | Boolean | No | true | Show thousands separator |
-| **ShowSpinners** | Boolean | No | true | Display increment/decrement buttons |
-| **Prefix** | String | No | - | Text before the number |
-| **Suffix** | String | No | - | Text after the number |
-| **Width** | String | No | Auto | Control width (e.g., "100px", "50%") |
+| **Postfix** | String | No | - | Text appended after value (e.g., "GB", "%") |
 
 ## Usage Examples
 
@@ -91,12 +78,9 @@ The UocNumericBox offers:
             my:Name="Utilization"
             my:Caption="Resource Utilization">
   <my:Properties>
-    <my:Property my:Name="NumberFormat" my:Value="Percentage"/>
     <my:Property my:Name="MinValue" my:Value="0"/>
     <my:Property my:Name="MaxValue" my:Value="100"/>
-    <my:Property my:Name="DecimalPlaces" my:Value="2"/>
-    <my:Property my:Name="Step" my:Value="0.5"/>
-    <my:Property my:Name="Suffix" my:Value="%"/>
+    <my:Property my:Name="Postfix" my:Value="%"/>
     <my:Property my:Name="DefaultValue" my:Value="0"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=UtilizationPercentage}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=UtilizationPercentage}"/>
@@ -112,13 +96,8 @@ The UocNumericBox offers:
             my:Caption="Annual Salary"
             my:Visible="%EXP_{Binding Source=user, Path=Department} == 'HR'_END%">
   <my:Properties>
-    <my:Property my:Name="NumberFormat" my:Value="Currency"/>
     <my:Property my:Name="MinValue" my:Value="0"/>
     <my:Property my:Name="MaxValue" my:Value="999999"/>
-    <my:Property my:Name="DecimalPlaces" my:Value="2"/>
-    <my:Property my:Name="ThousandsSeparator" my:Value="true"/>
-    <my:Property my:Name="Prefix" my:Value="$"/>
-    <my:Property my:Name="AllowNegative" my:Value="false"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=AnnualSalary}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=AnnualSalary}"/>
   </my:Properties>
@@ -135,9 +114,7 @@ The UocNumericBox offers:
     <my:Property my:Name="MinValue" my:Value="1"/>
     <my:Property my:Name="MaxValue" my:Value="100"/>
     <my:Property my:Name="DefaultValue" my:Value="5"/>
-    <my:Property my:Name="Step" my:Value="1"/>
-    <my:Property my:Name="Suffix" my:Value="GB"/>
-    <my:Property my:Name="ShowSpinners" my:Value="true"/>
+    <my:Property my:Name="Postfix" my:Value="GB"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=MailboxQuota}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=MailboxQuota}"/>
   </my:Properties>
@@ -153,9 +130,6 @@ The UocNumericBox offers:
   <my:Properties>
     <my:Property my:Name="MinValue" my:Value="16"/>
     <my:Property my:Name="MaxValue" my:Value="100"/>
-    <my:Property my:Name="AllowNegative" my:Value="false"/>
-    <my:Property my:Name="ValidationErrorMessage" 
-                 my:Value="Age must be between 16 and 100"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=Age}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=Age}"/>
   </my:Properties>
@@ -172,10 +146,6 @@ The UocNumericBox offers:
     <my:Property my:Name="MinValue" my:Value="1"/>
     <my:Property my:Name="MaxValue" my:Value="5"/>
     <my:Property my:Name="DefaultValue" my:Value="3"/>
-    <my:Property my:Name="ShowSpinners" my:Value="true"/>
-    <my:Property my:Name="Width" my:Value="80px"/>
-    <my:Property my:Name="ValidationErrorMessage" 
-                 my:Value="Priority must be between 1 (lowest) and 5 (highest)"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=Priority}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=Priority}"/>
   </my:Properties>
@@ -191,10 +161,9 @@ The UocNumericBox offers:
             my:Enabled="%EXP_{Binding Source=object, Path=IsManager} == true_END%">
   <my:Properties>
     <my:Property my:Name="MinValue" my:Value="0"/>
-    <my:Property my:Name="MaxValue" 
-                 my:Value="%EXP_{Binding Source=object, Path=JobLevel} == 'Executive' ? 
+    <my:Property my:Name="MaxValue"
+                 my:Value="%EXP_{Binding Source=object, Path=JobLevel} == 'Executive' ?
                           '50' : '20'_END%"/>
-    <my:Property my:Name="AllowNegative" my:Value="false"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=DirectReportCount}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=DirectReportCount}"/>
   </my:Properties>
@@ -213,9 +182,7 @@ The UocNumericBox offers:
   <my:Properties>
     <my:Property my:Name="MinValue" my:Value="1"/>
     <my:Property my:Name="MaxValue" my:Value="32"/>
-    <my:Property my:Name="Step" my:Value="1"/>
     <my:Property my:Name="DefaultValue" my:Value="2"/>
-    <my:Property my:Name="ShowSpinners" my:Value="true"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=AllocatedCPUCores}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=AllocatedCPUCores}"/>
   </my:Properties>
@@ -228,9 +195,8 @@ The UocNumericBox offers:
   <my:Properties>
     <my:Property my:Name="MinValue" my:Value="1"/>
     <my:Property my:Name="MaxValue" my:Value="256"/>
-    <my:Property my:Name="Step" my:Value="1"/>
     <my:Property my:Name="DefaultValue" my:Value="4"/>
-    <my:Property my:Name="Suffix" my:Value="GB"/>
+    <my:Property my:Name="Postfix" my:Value="GB"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=AllocatedMemoryGB}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=AllocatedMemoryGB}"/>
   </my:Properties>
@@ -245,12 +211,8 @@ The UocNumericBox offers:
             my:Name="Budget"
             my:Caption="Annual Budget">
   <my:Properties>
-    <my:Property my:Name="NumberFormat" my:Value="Currency"/>
     <my:Property my:Name="MinValue" my:Value="0"/>
     <my:Property my:Name="MaxValue" my:Value="10000000"/>
-    <my:Property my:Name="DecimalPlaces" my:Value="2"/>
-    <my:Property my:Name="ThousandsSeparator" my:Value="true"/>
-    <my:Property my:Name="Prefix" my:Value="$"/>
     <my:Property my:Name="Required" my:Value="true"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=DepartmentBudget}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=DepartmentBudget}"/>
@@ -268,10 +230,7 @@ The UocNumericBox offers:
   <my:Properties>
     <my:Property my:Name="MinValue" my:Value="0"/>
     <my:Property my:Name="MaxValue" my:Value="10"/>
-    <my:Property my:Name="DecimalPlaces" my:Value="1"/>
-    <my:Property my:Name="Step" my:Value="0.5"/>
     <my:Property my:Name="DefaultValue" my:Value="5"/>
-    <my:Property my:Name="Width" my:Value="100px"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=PerformanceScore}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=PerformanceScore}"/>
   </my:Properties>
@@ -290,7 +249,7 @@ The UocNumericBox offers:
     <my:Property my:Name="MinValue" my:Value="1"/>
     <my:Property my:Name="MaxValue" my:Value="24"/>
     <my:Property my:Name="DefaultValue" my:Value="6"/>
-    <my:Property my:Name="Suffix" my:Value="months"/>
+    <my:Property my:Name="Postfix" my:Value="months"/>
     <my:Property my:Name="Required" my:Value="true"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=ContractDurationMonths}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=ContractDurationMonths}"/>
@@ -319,38 +278,12 @@ The UocNumericBox offers:
 ```xml
 <my:Property my:Name="MinValue" my:Value="1"/>
 <my:Property my:Name="MaxValue" my:Value="100"/>
-<my:Property my:Name="ValidationErrorMessage" 
-             my:Value="Value must be between 1 and 100"/>
-```
-
-### Issue: Decimal Values Not Working
-
-**Cause**: DecimalPlaces not configured or attribute is integer type.
-
-**Solution**: Configure for decimal support:
-```xml
-<my:Property my:Name="DecimalPlaces" my:Value="2"/>
-<!-- Ensure attribute supports decimal values -->
-```
-
-### Issue: Spinner Buttons Not Appearing
-
-**Cause**: ShowSpinners disabled or read-only mode.
-
-**Solution**: Enable spinners explicitly:
-```xml
-<my:Property my:Name="ShowSpinners" my:Value="true"/>
-<my:Property my:Name="ReadOnly" my:Value="false"/>
 ```
 
 ## Performance Tips
 
-1. **Use Integer Type** when decimals aren't needed
-2. **Set Reasonable Ranges** to prevent invalid input
-3. **Disable Spinners** for large ranges (use keyboard input)
-4. **Cache Calculations** in hidden fields
-5. **Use Step Property** for logical increments
-6. **Minimize Validation Messages** length
+1. **Set Reasonable Ranges** to prevent invalid input
+2. **Use Postfix** for unit clarity (e.g., "GB", "%")
 
 ## Accessibility
 

@@ -9,9 +9,6 @@ The UocTextBox offers:
 - **Validation**: Regular expressions and uniqueness checking
 - **Length Control**: Maximum character limits
 - **Format Support**: Email, URL, phone number patterns
-- **Password Input**: Secure text entry option
-- **Auto-Complete**: Suggestions from previous entries
-- **Rich Text**: Optional formatting capabilities
 
 ## Control Attributes
 
@@ -51,20 +48,12 @@ The UocTextBox offers:
 | **UniquenessValidationXPath** | String | No | - | XPath to check uniqueness (%VALUE% placeholder) |
 | **UniquenessErrorMessage** | String | No | - | Error message for uniqueness violation |
 | **MaxLength** | Integer | No | - | Maximum character count |
-| **MinLength** | Integer | No | - | Minimum character count |
-| **ValidationErrorMessage** | String | No | - | Generic validation message |
 
 ### Display Properties
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | **Rows** | Integer | No | 1 | Number of visible text rows (>1 creates textarea) |
-| **Columns** | Integer | No | 20 | Width in characters (deprecated) |
-| **Wrap** | Boolean | No | true | Enable word wrap (deprecated) |
-| **Placeholder** | String | No | - | Placeholder text when empty |
-| **InputType** | String | No | text | HTML input type (text, email, url, tel, password) |
-| **AutoComplete** | String | No | on | Browser autocomplete (on, off, name, email, etc.) |
-| **SpellCheck** | Boolean | No | true | Enable spell checking |
 
 ## Usage Examples
 
@@ -93,13 +82,11 @@ The UocTextBox offers:
             my:Caption="Email Address">
   <my:Properties>
     <my:Property my:Name="Required" my:Value="true"/>
-    <my:Property my:Name="InputType" my:Value="email"/>
-    <my:Property my:Name="RegularExpression" 
+    <my:Property my:Name="RegularExpression"
                  my:Value="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"/>
-    <my:Property my:Name="RegularExpressionErrorMessage" 
+    <my:Property my:Name="RegularExpressionErrorMessage"
                  my:Value="Please enter a valid email address"/>
     <my:Property my:Name="MaxLength" my:Value="100"/>
-    <my:Property my:Name="AutoComplete" my:Value="email"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=Email}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=Email}"/>
   </my:Properties>
@@ -138,8 +125,6 @@ The UocTextBox offers:
   <my:Properties>
     <my:Property my:Name="Rows" my:Value="5"/>
     <my:Property my:Name="MaxLength" my:Value="500"/>
-    <my:Property my:Name="Placeholder" my:Value="Enter a detailed description..."/>
-    <my:Property my:Name="SpellCheck" my:Value="true"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=Description}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=Description}"/>
   </my:Properties>
@@ -153,13 +138,10 @@ The UocTextBox offers:
             my:Name="PhoneNumber"
             my:Caption="Phone Number">
   <my:Properties>
-    <my:Property my:Name="InputType" my:Value="tel"/>
-    <my:Property my:Name="RegularExpression" 
+    <my:Property my:Name="RegularExpression"
                  my:Value="^\+?[1-9]\d{1,14}$|^\(\d{3}\) \d{3}-\d{4}$"/>
-    <my:Property my:Name="RegularExpressionErrorMessage" 
+    <my:Property my:Name="RegularExpressionErrorMessage"
                  my:Value="Enter phone as (123) 456-7890 or +1234567890"/>
-    <my:Property my:Name="Placeholder" my:Value="(123) 456-7890"/>
-    <my:Property my:Name="AutoComplete" my:Value="tel"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=PhoneNumber}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=PhoneNumber}"/>
   </my:Properties>
@@ -173,12 +155,10 @@ The UocTextBox offers:
             my:Name="Website"
             my:Caption="Website URL">
   <my:Properties>
-    <my:Property my:Name="InputType" my:Value="url"/>
-    <my:Property my:Name="RegularExpression" 
+    <my:Property my:Name="RegularExpression"
                  my:Value="^https?://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(/.*)?$"/>
-    <my:Property my:Name="RegularExpressionErrorMessage" 
+    <my:Property my:Name="RegularExpressionErrorMessage"
                  my:Value="Please enter a valid URL starting with http:// or https://"/>
-    <my:Property my:Name="Placeholder" my:Value="https://example.com"/>
     <my:Property my:Name="MaxLength" my:Value="255"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=Website}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=Website}"/>
@@ -193,15 +173,12 @@ The UocTextBox offers:
             my:Name="Password"
             my:Caption="Password">
   <my:Properties>
-    <my:Property my:Name="InputType" my:Value="password"/>
     <my:Property my:Name="Required" my:Value="true"/>
-    <my:Property my:Name="MinLength" my:Value="8"/>
     <my:Property my:Name="MaxLength" my:Value="128"/>
-    <my:Property my:Name="RegularExpression" 
+    <my:Property my:Name="RegularExpression"
                  my:Value="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"/>
-    <my:Property my:Name="RegularExpressionErrorMessage" 
+    <my:Property my:Name="RegularExpressionErrorMessage"
                  my:Value="Password must contain uppercase, lowercase, number, and special character"/>
-    <my:Property my:Name="AutoComplete" my:Value="new-password"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=Password}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=Password}"/>
   </my:Properties>
@@ -258,8 +235,6 @@ The UocTextBox offers:
 <my:Control my:TypeName="UocTextBox" my:Name="StreetAddress" my:Caption="Street Address">
   <my:Properties>
     <my:Property my:Name="MaxLength" my:Value="100"/>
-    <my:Property my:Name="Placeholder" my:Value="123 Main St"/>
-    <my:Property my:Name="AutoComplete" my:Value="street-address"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=StreetAddress}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=StreetAddress}"/>
   </my:Properties>
@@ -269,9 +244,8 @@ The UocTextBox offers:
 <my:Control my:TypeName="UocTextBox" my:Name="PostalCode" my:Caption="ZIP/Postal Code">
   <my:Properties>
     <my:Property my:Name="RegularExpression" my:Value="^\d{5}(-\d{4})?$|^[A-Z]\d[A-Z] \d[A-Z]\d$"/>
-    <my:Property my:Name="RegularExpressionErrorMessage" 
+    <my:Property my:Name="RegularExpressionErrorMessage"
                  my:Value="Enter valid US ZIP (12345) or Canadian postal code (A1B 2C3)"/>
-    <my:Property my:Name="AutoComplete" my:Value="postal-code"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=PostalCode}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=PostalCode}"/>
   </my:Properties>
@@ -289,9 +263,6 @@ The UocTextBox offers:
   <my:Properties>
     <my:Property my:Name="Rows" my:Value="4"/>
     <my:Property my:Name="MaxLength" my:Value="1000"/>
-    <my:Property my:Name="Placeholder" 
-                 my:Value="Enter any additional comments (max 1000 characters)"/>
-    <my:Property my:Name="SpellCheck" my:Value="true"/>
     <my:Property my:Name="Source" my:Value="{Binding Source=object, Path=Comments}"/>
     <my:Property my:Name="Target" my:Value="{Binding Source=object, Path=Comments}"/>
   </my:Properties>
@@ -366,8 +337,7 @@ The UocTextBox offers:
 2. **Optimize Regex Patterns** - avoid complex lookaheads
 3. **Cache Uniqueness Checks** for frequently validated fields
 4. **Limit Rows** for multi-line fields (5-10 max)
-5. **Use Placeholder** instead of default values for hints
-6. **Defer Validation** on keystroke for complex patterns
+5. **Defer Validation** on keystroke for complex patterns
 
 ## Accessibility
 
@@ -388,15 +358,6 @@ The UocTextBox offers:
 - Firefox: ✅ Full support
 - Safari: ✅ Full support
 - IE11: ⚠️ Limited (basic functionality, limited HTML5 input types)
-
-## Deprecated Properties
-
-These properties are maintained for backward compatibility but should not be used:
-
-| Property | Replacement |
-|----------|-------------|
-| Columns | Use CSS or Width property |
-| Wrap | Always enabled for multi-line |
 
 ## Related Controls
 
