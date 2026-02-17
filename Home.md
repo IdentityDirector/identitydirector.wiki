@@ -19,22 +19,18 @@ Built with Angular 20 and TypeScript, Identity Director provides a powerful, res
 * **Frontend**: Angular 20, TypeScript 4.8, RxJS 7.8
 * **UI Components**: Angular Material, Bootstrap 5
 * **Authentication**: Windows Auth (on-premise), Azure AD/MSAL (cloud)
-* **Backend**: MIM Service, .NET Framework/.NET 6+
+* **Backend**: MIM Service, .NET Framework
 * **Web Server**: IIS 10 or higher
 
 # Deployment Options
 * **On-Premise**: Traditional Windows Server deployment with IIS
 * **Cloud**: Azure App Service with Azure AD integration
-* **Hybrid**: On-premise with cloud authentication
 
 # Supported Product Versions
 * Microsoft Identity Manager (MIM) 2016 SP2 - 4.6.34.0 or higher
 * Windows Server 2016, 2019, 2022, 2025
 * SQL Server 2016, 2017, 2019, 2022 (as supported by MIM Service)
 * IIS 10.0 or higher
-
-# Release Notes
-The release notes of the latest release can be found at [Changelog](https://github.com/IdentityDirector/identitydirector/wiki/Changelog)
 
 # Documentation
 For more details and information on utilizing Identity Director please refer to the documentation in the [Identity Director Wiki](https://github.com/IdentityDirector/identitydirector/wiki).

@@ -97,7 +97,6 @@
 ### Outdated Information Updated
 - ✅ Added modern browser requirements
 - ✅ Updated to Angular 14.2 specifics
-- ✅ Included .NET 6+ support
 - ✅ Added current SQL Server versions
 - ✅ Removed SharePoint references
 - ✅ Updated IIS configuration

@@ -40,7 +40,7 @@ This comprehensive guide helps organizations migrate from Microsoft Identity Man
 | Component | MIM Portal | Identity Director | Action Required |
 |-----------|------------|-------------------|-----------------|
 | RCDC XML | ✅ Supported | ✅ Supported | None |
-| Custom Workflows | ✅ MIMWAL | ✅ MIMWAL | None |
+| Custom Workflows | ✅ MIMWAL | ✅ All MIMWAL and all custom workflows | None |
 | Portal Branding | CSS/Pictures | Color/Text | Configure |
 | Authentication | Windows/Forms | Windows/ADFS/Azure AD | Configure |
 

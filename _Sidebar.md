@@ -6,7 +6,6 @@
 * [**Quick Start Guide**](https://github.com/IdentityDirector/identitydirector/wiki/Quick-Start-Guide) ⭐
 * [Installation](https://github.com/IdentityDirector/identitydirector/wiki/Installation)
 * [Update](https://github.com/IdentityDirector/identitydirector/wiki/Update)
-* [**Cloud Deployment**](https://github.com/IdentityDirector/identitydirector/wiki/Cloud-Deployment) ☁️
 * [**Troubleshooting**](https://github.com/IdentityDirector/identitydirector/wiki/Troubleshooting) 🔧
 * [**Migration from MIM Portal**](https://github.com/IdentityDirector/identitydirector/wiki/Migration-From-MIM-Portal) 🔄
 

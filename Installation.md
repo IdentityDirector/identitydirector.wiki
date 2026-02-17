@@ -14,7 +14,6 @@
 -   Microsoft Identity Manager (MIM) 2016 SP2 - 4.6.34.0 or higher
 -   IIS 10.0 or higher (IIS 6.5/8.5 no longer supported)
 -   .NET Framework 4.8 (for MIM Service)
--   .NET 6.0 or higher (optional, for modern deployments)
 
 ## Supported Browsers
 
@@ -186,6 +185,8 @@ setspn -s FIMService/<ServerNetBIOSName> <Domain>\<MIMServiceAccount>
 ## Step 3: Install Identity Director Workflows
 
 ⚠️ **Important**: This step must be performed on ALL MIM Service servers in your environment.
+
+> **Note**: The Identity Director Workflows package includes MIMWAL workflows and ID Generator workflows only.
 
 ### 3.1 Download Workflow Package
 1. Download the latest Identity Director Workflows package from [Workflow Repository](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/EnaMxRaCX4hLlBp1Pjqi8-4BCU84jZm37ZgpSjtV8R6rrg?e=efRyVX)
