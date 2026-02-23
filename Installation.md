@@ -13,7 +13,7 @@
 ### Core Requirements
 -   Microsoft Identity Manager (MIM) 2016 SP2 - 4.6.34.0 or higher
 -   IIS 10.0 or higher (IIS 6.5/8.5 no longer supported)
--   .NET Framework 3.5 (for MIM Service)
+-   .NET Framework 4.8 (for MIM Service)
 
 ## Supported Browsers
 
