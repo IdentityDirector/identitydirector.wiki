@@ -47,7 +47,7 @@ If the PowerShell script fails, manually register each assembly:
    Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
    .\UpdateWorkflowXoml.ps1 
    ```
-### 1.4 Restart Services
+### 1.5 Restart Services
 1. **Restart the MIM Service on ALL servers**:
    ```powershell
    Restart-Service FIMService
