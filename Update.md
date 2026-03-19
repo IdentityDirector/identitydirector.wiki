@@ -57,16 +57,17 @@ If the PowerShell script fails, manually register each assembly:
 Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:/s/IdentityDirector877/Enmz8JHW-VlNmeMvu3N4uNQB5CrAP6IkVpx9BUqMTduheg?e=5XfMJU).
 
 1. Unzip latest install package
-1. Create a backup of the FIMService database
-1. Create a backup of the C:\inetpub\IdentityDirector folder
-1. Copy the content of 'Identity Director' to the website directory (C:\inetpub\IdentityDirector)
+2. Create a backup of the FIMService database
+3. Create a backup of the C:\inetpub\IdentityDirector folder
+4. Delete all files in C:\inetpub\IdentityDirector
+5. Copy the content of 'Identity Director' to the website directory (C:\inetpub\IdentityDirector)
 
 
 ### Step 3 (Get Started With Identity Director)
 
 Open Identity Director in the browser with the MIM Admin service account.
 
-1. Go to Administration -> Configuration -> Install
+1. Go to Administration -> Configuration -> Install Identity Director
 1. Click 'Install' on step 1 to install the Identity Director schema. This takes a few minutes.
 1. Installation process tells you to **restart the MIM Service and restart IIS**
     1. Restart MIM Service on **ALL** service machines: (Powershell) restart-service FIMService
