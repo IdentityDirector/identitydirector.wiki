@@ -59,7 +59,7 @@ Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:
 1. Unzip latest install package
 1. Create a backup of the FIMService database
 1. Create a backup of the C:\inetpub\IdentityDirector folder
-1. Copy the content of 'Identity Director Website' to the website directory (C:\inetpub\IdentityDirector)
+1. Copy the content of 'Identity Director' to the website directory (C:\inetpub\IdentityDirector)
 
 
 ### Step 3 (Get Started With Identity Director)
