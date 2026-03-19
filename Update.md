@@ -41,6 +41,12 @@ If the PowerShell script fails, manually register each assembly:
 
 3. Each command should return: `Assembly successfully added to the cache`
 
+### 1.4 Update MIMWAL Workflows
+ Run the registration script:
+   ```powershell
+   Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
+   .\UpdateWorkflowXoml.ps1 
+   ```
 ### 1.4 Restart Services
 1. **Restart the MIM Service on ALL servers**:
    ```powershell
