@@ -71,7 +71,7 @@ Latest Install Package can be found [here](https://selectedat.sharepoint.com/:f:
 
 ### Step 3 (Get Started With Identity Director)
 
-Open Identity Director in the browser with the MIM Admin service account.
+Open Identity Director in the browser with the MIM Admin service account. If it does show a 401 error change the url - replace 401 with install and confirm with enter.
 
 1. Go to Administration -> Configuration -> Install Identity Director
 1. Click 'Install' on step 1 to install the Identity Director schema. This takes a few minutes.
