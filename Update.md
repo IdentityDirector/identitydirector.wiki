@@ -75,7 +75,8 @@ Open Identity Director in the browser with the MIM Admin service account.
 
 1. Click 'Install' on step 2 to install the Identity Director policies. This takes a few minutes.
 1. Click 'Install' on step 3 to install the Identity Director localization. This takes a few seconds.
-**For other languages the MIM Service LP has to be installed. Select only the languages you want to install.**
+**For other languages the MIM Service LP has to be installed. Select only the languages you want in the MIM Service LP install wizard.**
+⚠️ Step 4 Default Config is NOT necessary when updating Identity Director. This is not necessary and will overwrite your installation.
 1. Click 'Continue' to customize the Identity Director portal.
 
 **Identity Director is up and running!**
