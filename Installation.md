@@ -203,7 +203,7 @@ setspn -s FIMService/<ServerNetBIOSName> <Domain>\<MIMServiceAccount>
    Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
    .\Register.ps1
    ```
-4. **Verify successful installation** - You should see 5 messages stating:
+4. **Verify successful installation** - You should see 4 messages stating:
    ```
    Assembly successfully added to the cache
    ```
@@ -220,7 +220,6 @@ If the PowerShell script fails, manually register each assembly:
    gacutil.exe -i MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll
    gacutil.exe -i MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.UI.dll
    gacutil.exe -i Newtonsoft.Json.dll
-   gacutil.exe -i uidialogsync.dll
    gacutil.exe -i identityplusidgenerator.dll
    ```
 
