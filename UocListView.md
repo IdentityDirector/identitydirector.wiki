@@ -38,7 +38,7 @@ The UocListView offers:
 | **SelectedValue** | Binding | No** | - | Binding for multi-value reference attributes |
 | **ResultObjectType** | String | No | Resource | Expected object type for results |
 | **ColumnsToDisplay** | String | Yes | - | Semicolon-separated list of attributes to display |
-| **PageSize** | Integer | No | 10 | Number of items per page |
+| **PageSize** | Integer | No | 100 | Number of items per page |
 | **EnableSelection** | Boolean | No | false | Enable row selection |
 | **SingleSelection** | Boolean | No | false | Limit to single selection |
 | **ReadOnly** | Boolean | No | false | Disable all editing |
@@ -55,9 +55,21 @@ The UocListView offers:
 | **MainSearchScreenText** | String | No | - | Search instructions text |
 | **EmptyResultText** | String | No | - | Message when no results |
 | **ShowRefreshButton** | Boolean | No | false | Display refresh button |
+| **ShowPaginator** | Boolean/Expression | No | true | Show/hide the list footer: rows per page, page navigation, total items and load time. See [Hiding the Paginator](#hiding-the-paginator) |
 | **ShowSearchControl** | Boolean | No | false | Show search box (deprecated) |
 | **ShowPreview** | Boolean | No | false | Show preview pane (deprecated) |
 | **ShowActionBar** | Boolean | No | Auto | Show action bar (auto-enabled with actions) |
+
+### Hiding the Paginator
+
+Set **ShowPaginator** to `false` to hide the footer below the list. Without the property, the footer is always shown.
+
+> **Important**: Hiding the paginator does not load more rows. Only the first **PageSize** rows are shown (100 if PageSize is not set). Users cannot reach any further rows, and nothing tells them that there are more. Set PageSize higher than the number of rows you expect, or use the property on purpose for a "top N" list.
+
+- The "manage" dialog of the list is not affected and always shows its paginators.
+- The value can be a binding or an expression. Only a value of `false` hides the footer.
+- ShowPaginator is an Identity Director property. It does not exist in the MIM Portal.
+- Available from Identity Director version 2026.51.16.
 
 ### Action Properties
 
@@ -86,6 +98,24 @@ The UocListView offers:
     <my:Property my:Name="PageSize" my:Value="20"/>
     <my:Property my:Name="EmptyResultText" my:Value="No active users found"/>
     <my:Property my:Name="ShowRefreshButton" my:Value="true"/>
+  </my:Properties>
+</my:Control>
+```
+
+### Short List without Paginator
+
+```xml
+<my:Control my:TypeName="UocListView" 
+            my:Name="DirectReportsShort"
+            my:Caption="Direct Reports"
+            my:ExpandArea="true">
+  <my:Properties>
+    <my:Property my:Name="ListFilter" my:Value="/Person[Manager='%ObjectID%']"/>
+    <my:Property my:Name="ResultObjectType" my:Value="Person"/>
+    <my:Property my:Name="ColumnsToDisplay" my:Value="DisplayName,JobTitle,Department"/>
+    <!-- higher than the number of rows you expect -->
+    <my:Property my:Name="PageSize" my:Value="50"/>
+    <my:Property my:Name="ShowPaginator" my:Value="false"/>
   </my:Properties>
 </my:Control>
 ```
@@ -338,6 +368,16 @@ The UocListView offers:
 <my:Property my:Name="PageSize" my:Value="10"/>
 <my:Property my:Name="ListFilter" 
              my:Value="/Person[EmployeeStatus='Active' and Department='IT']"/>
+```
+
+### Issue: Rows Are Missing and There Is No Paginator
+
+**Cause**: ShowPaginator is `false` and the list has more rows than PageSize.
+
+**Solution**: Increase PageSize, or remove ShowPaginator so that users can page through the list:
+```xml
+<my:Property my:Name="PageSize" my:Value="200"/>
+<my:Property my:Name="ShowPaginator" my:Value="false"/>
 ```
 
 ### Issue: Actions Not Appearing

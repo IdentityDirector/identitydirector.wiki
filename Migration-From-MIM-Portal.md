@@ -77,6 +77,7 @@ This comprehensive guide helps organizations migrate from Microsoft Identity Man
 | my:HintPath | - | Use my:Hint with binding |
 | my:Events | - | Not needed (auto-handled) |
 | my:CustomData | - | Use Properties |
+| - | ShowPaginator (UocListView) | New in Identity Director, no MIM equivalent: hides the paginator of a list |
 
 ## Troubleshooting Guide
 

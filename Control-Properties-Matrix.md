@@ -139,7 +139,8 @@ Control-specific functional properties.
 | **TargetAttribute** | String | 🟢 Data | - | No** | Attribute to display |
 | **ItemClickBehavior** | String | 🟣 Behavior | ModelessDialog | No | "ModelessDialog", "ModalDialog", "None" |
 | **EmptyResultText** | String | 🔴 Display | - | No | No results message |
-| **PageSize** | Integer | 🔴 Display | 10 | No | Items per page |
+| **PageSize** | Integer | 🔴 Display | 100 | No | Items per page |
+| **ShowPaginator** | Boolean/Expression | 🔴 Display | true | No | Show list footer with paginator; if false, only the first PageSize rows can be seen |
 | **ShowTitleBar** | Boolean | 🔴 Display | true | No | Show title bar |
 | **ShowActionBar** | Boolean | 🔴 Display | false | No | Show actions |
 | **ShowPreview** | Boolean | 🔴 Display | false | No | Show preview pane |
@@ -288,7 +289,7 @@ AbstractControl (Base)
     │
     └── Reference Controls
         ├── UocIdentityPicker (+ Mode, Filter, UsageKeywords)
-        └── UocListView (+ ListFilter, PageSize, ShowTitleBar)
+        └── UocListView (+ ListFilter, PageSize, ShowPaginator, ShowTitleBar)
 ```
 
 ## Performance Impact
