@@ -39,7 +39,7 @@ The UocListView offers:
 | **ResultObjectType** | String | No | Resource | Expected object type for results |
 | **ColumnsToDisplay** | String | Yes | - | Semicolon-separated list of attributes to display |
 | **PageSize** | Integer | No | 100 | Number of items per page |
-| **EnableSelection** | Boolean | No | false | Enable row selection |
+| **EnableSelection** | Boolean | No | true | Enable row selection. Checkboxes only appear if the list has an action that works on selected rows |
 | **SingleSelection** | Boolean | No | false | Limit to single selection |
 | **ReadOnly** | Boolean | No | false | Disable all editing |
 
@@ -50,7 +50,7 @@ The UocListView offers:
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| **ShowTitleBar** | Boolean | No | true | Show/hide title bar |
+| **ShowTitleBar** | Boolean | No | false | Show the control's caption as title above the list. Not used if ListViewTitle is set |
 | **ListViewTitle** | String | No | - | Custom title text |
 | **MainSearchScreenText** | String | No | - | Search instructions text |
 | **EmptyResultText** | String | No | - | Message when no results |

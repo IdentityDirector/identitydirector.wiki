@@ -141,14 +141,13 @@ Control-specific functional properties.
 | **EmptyResultText** | String | 🔴 Display | - | No | No results message |
 | **PageSize** | Integer | 🔴 Display | 100 | No | Items per page |
 | **ShowPaginator** | Boolean/Expression | 🔴 Display | true | No | Show list footer with paginator; if false, only the first PageSize rows can be seen |
-| **ShowTitleBar** | Boolean | 🔴 Display | true | No | Show title bar |
+| **ShowTitleBar** | Boolean | 🔴 Display | false | No | Show title bar |
 | **ShowActionBar** | Boolean | 🔴 Display | false | No | Show actions |
 | **ShowPreview** | Boolean | 🔴 Display | false | No | Show preview pane |
 | **ShowSearchControl** | Boolean | 🔴 Display | false | No | Show search box |
-| **EnableSelection** | Boolean | 🟣 Behavior | false | No | Allow selection |
-| **SingleSelection** | Boolean | 🟣 Behavior | true | No | Single vs multi-select |
+| **EnableSelection** | Boolean | 🟣 Behavior | true | No | Allow selection |
+| **SingleSelection** | Boolean | 🟣 Behavior | false | No | Single vs multi-select |
 | **RedirectUrl** | String | 🟣 Behavior | - | No | Navigation URL |
-| **RefreshInterval** | Integer | 🟣 Behavior | - | No | Auto-refresh (seconds) |
 
 *Either ListFilter or TargetAttribute required
 
@@ -300,7 +299,6 @@ AbstractControl (Base)
 | UniquenessValidationXPath | UocTextBox | Server call per keystroke | Debounce validation |
 | ListFilter (complex) | UocListView | Heavy query | Use pagination |
 | ItemSource (large) | UocDropDownList | Memory usage | Limit results |
-| RefreshInterval | UocListView | Continuous polling | Use reasonable intervals |
 
 ### Low Impact Properties
 | Property | Control | Reason |
